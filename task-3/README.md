@@ -1,7 +1,8 @@
 # Arkavidia 11 / Datavidia Task 3 (`task-3-datavidia-11-0`)
 
 Few-shot stateful cipher machine translation (**Accuracy@2** on query last word).  
-**Latest Verified Submission**: [`submissions/sub_13_r11_20261201_lgbm_reranker_v4.csv`](submissions/sub_13_r11_20261201_lgbm_reranker_v4.csv) — **Public LB = `0.79148`** (**Rank `#25 / 122`**, `+0.32624` over previous `0.46524`).
+**New CV-Best Submission**: [`submissions/sub_14_r12_20261201_multifold_reranker_v5.csv`](submissions/sub_14_r12_20261201_multifold_reranker_v5.csv) — **2-Fold CV `0.73951` (`Fold 0: 0.74637`, `Fold 1: 0.73265`)**, verified ready for upload (`+0.00199` over `sub_13` on Fold 0).  
+**Latest Verified Public LB**: [`submissions/sub_13_r11_20261201_lgbm_reranker_v4.csv`](submissions/sub_13_r11_20261201_lgbm_reranker_v4.csv) — **Public LB = `0.79148`** (**Rank `#25 / 122`**, `+0.32624` over previous `0.46524`).
 
 - **100% Rule-Compliant**: **Zero LLMs**, **zero external data**. Combines a 5-fold from-scratch `38.71M`-param word-aligned CoT character Transformer (`p01_v2_aligned_cot`) with deterministic symbolic transducers (`r01, r02, r05, r08`) and a 100-feature LightGBM Binary+LambdaRank reranker (`r11`).
 

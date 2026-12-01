@@ -163,3 +163,20 @@ Inspecting `r11` Fold 0's **`7,822` remaining misses** (`25.56%` of `30,600` que
 1. **Confidence-Weighted 5-Fold Fusion + Full-Data / Multi-Fold `r11` Meta Training**: Currently `r11` is fit on Fold 0 only (`24.5k` tasks inside nested CV) and fuses `f0..f4` unweighted; training `r11` across `f0 + f1` OOF (`61.2k` queries) and down-weighting lower-step `f2` (`1.0, 1.0, 0.7, 1.0, 1.0`) is an immediate zero-GPU improvement.
 2. **Extended Training & Cosine-Decay Tail on `p01_v2`**: Every fold improved monotonically to its cutoff step (`f0: 0.746 @ 15.8k`, `f3: 0.757 @ 17.0k`, `f2: 0.617 @ 17.7k` still falling at `loss ~0.35`). Pushing checkpoints to `27k` steps or training a `50M+` `d_model=640` sibling model targets remaining state tracking (`wc >= 2`).
 3. **Rule-Aware Single-Char Verifier / Test-Time Support Calibration (`TTT`)**: Because **`38.93%` of misses are Hamming=1**, fast support-consistency re-scoring over expanded width-8/width-12 `p01_v2` beams (or `Hamming=1` vowel/consonant neighbor probes checked against task supports & `p01_v2` prefix log-probs) directly unlocks the `+9.95 pp` `Hamming=1` pool.
+
+---
+
+## 9. Zero-GPU CPU Upgrade (`r12_20261201_multifold_reranker_v5`, `sub_14`)
+
+Executed all zero-GPU CPU strategies cleanly in [`scripts/train_reranker_v4_multifold.py`](../scripts/train_reranker_v4_multifold.py) and gated every component strictly on 2-fold (`Fold 0 + Fold 1`, `61,200` queries) grouped CV:
+
+- **Rejected via Empirical CV Probes (Kept Clean)**:
+  - **Novel character-marginal consensus candidates**: Only `6/872` (`0.0069`) on Fold 0 and `3/953` (`0.0031`) on Fold 1 matched exact ground truth -> rejected to protect pool precision.
+  - **Pair diversity margin (`div_alpha`)**: Only shifted `Acc@2` by `+0.00007` at `div_alpha=0.05` and degraded at `>=0.20` -> kept calibrated probability top-2 (`div_alpha=0.0`).
+- **Validated Improvements Kept in `r12`**:
+  - **Raw echo hard ban**: Confirmed `0 / 153,000` raw identity matches (`in_last == out_last`) across all train queries; hard-masked out of selection (`raw_last_word=0.0000`).
+  - **New Cipher-Alignment & Structural Features**: Normalized Levenshtein MBR (`_lev_sim`), support-output character & bigram phonotactic log-probs (`cand_out_ch_logp`, `cand_out_bg_logp` — ranked **`#1`, `#3`, `#4`** overall in Fold-0 feature importance), 5-alignment per-task char mapping scores (`id, rev, rot_l1, rot_l2, rot_r1`), leading reduplication interactions, and scale-invariant beam probability ratios (`p01_ratio_top1`, `p01_norm_top4_share`).
+  - **Two-Stage 4-Family Stack (`LightGBM Binary + LambdaRank + XGBoost + CatBoost`)**:
+    - **Stage A (`61,200` `f0+f1` queries, `r01, r02, r08 + p01_v2`, `111` feats)**: `heavy_tree` hit **`0.73926`** (`Fold 0 = 0.74588`, already beating `r11`'s `0.74438` even without `r04/r04b/r05`; `Fold 1 = 0.73265`, `+0.00628` over `p01_v2`).
+    - **Stage B (`30,600` Fold-0 queries, all 6 priors `r01..r08 + p01_v2`, `123` feats) + Stage A/B Blend (`w_all6=0.75`)**: **`Fold 0 = 0.74637`** (`Acc@1=0.61876`, `+0.00199` / **`+61` net queries** over `r11`, `+0.00679` / **`+208` net** over `p01_v2`; `wc==1: 0.82262`, `wc>=2: 0.72606`), **`Fold 1 = 0.73265`** (`Acc@1=0.60484`), **2-Fold Mean = `0.73951`** (`+0.00654` over `p01_v2` solo `0.73297`).
+  - **Non-Uniform 5-Fold Test Fusion**: Weighted `f0..f4` beams `[1.05, 1.0, 0.70, 1.05, 0.90]` down-weighting lower-step `f2` (`0.61714` fast val) -> verified [`submissions/sub_14_r12_20261201_multifold_reranker_v5.csv`](../submissions/sub_14_r12_20261201_multifold_reranker_v5.csv) (`4,700 × 3`, `raw_last_word=0.0000`, `ALL CHECKS PASSED`; `306` `pred_1` updates vs `sub_13`, `93.05%` top-2 overlap).

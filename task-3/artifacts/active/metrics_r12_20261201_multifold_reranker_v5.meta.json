@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/metrics_r12_20261201_multifold_reranker_v5.json",
+  "run_id": "r12_20261201_multifold_reranker_v5",
+  "shape": null,
+  "dtype": "json",
+  "rows": null,
+  "fold": "f0_f1",
+  "seed": 42,
+  "producer": "scripts/train_reranker_v4_multifold.py",
+  "sha256": "d20f083e52619d651555d170e2088248b1ae9998a40ad78b274e79f1b1210a6d",
+  "size_bytes": 1020,
+  "status": "active",
+  "note": "Multi-fold v5 reranker metrics."
+}

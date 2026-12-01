@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/test_r12_20261201_multifold_reranker_v5.npy",
+  "run_id": "r12_20261201_multifold_reranker_v5",
+  "shape": [
+    4700,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 4700,
+  "fold": "f0_f1",
+  "seed": 42,
+  "producer": "scripts/train_reranker_v4_multifold.py",
+  "sha256": "a8c053ef2dd90111cd4f70746e939a2e937b5a5cb2bc18a13908dc2bee3edae0",
+  "size_bytes": 2406528,
+  "status": "active",
+  "note": "Reranker v5 weighted 5-fold test predictions."
+}

@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/model_r12_20261201_multifold_reranker_v5_f01.joblib",
+  "run_id": "r12_20261201_multifold_reranker_v5",
+  "shape": null,
+  "dtype": "joblib",
+  "rows": 384823,
+  "fold": "f0_f1",
+  "seed": 42,
+  "producer": "scripts/train_reranker_v4_multifold.py",
+  "sha256": "84a096e1dcaeac5a79b45207304a38bd851e4c446f9680a133b9961909511782",
+  "size_bytes": 23698809,
+  "status": "active",
+  "note": "Multi-fold 4-family stack (61.2k f0+f1 + f0 all6) w_all6=0.75"
+}

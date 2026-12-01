@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/oof_r12_20261201_multifold_reranker_v5_f0.npy",
+  "run_id": "r12_20261201_multifold_reranker_v5",
+  "shape": [
+    30600,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 30600,
+  "fold": 0,
+  "seed": 42,
+  "producer": "scripts/train_reranker_v4_multifold.py",
+  "sha256": "0102b633cce3a82999818652f79f6a67a4925da7b46234eb3b652a426fab3f84",
+  "size_bytes": 15667328,
+  "status": "active",
+  "note": "Reranker v5 Fold 0 nested OOF."
+}

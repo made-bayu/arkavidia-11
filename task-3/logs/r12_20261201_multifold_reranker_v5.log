@@ -1,0 +1,51 @@
+Base p01_v2 solo | f0=0.73958 f1=0.72637 mean=0.73297
+cand_61k DF: (384823, 115) | feats=111 | pool_ceiling=0.83717
+
+=== Stage A: Multi-Fold 61.2k Stack (p01 + r01, r02, r08) ===
+  nest_fold 0 done in 253.8s
+  nest_fold 1 done in 254.4s
+  nest_fold 2 done in 252.2s
+  nest_fold 3 done in 256.0s
+  nest_fold 4 done in 254.2s
+  [lgb_bin    ] all=0.73900 (Acc@1=0.61145) | f0=0.74510 f1=0.73291
+  [lgb_rnk    ] all=0.73590 (Acc@1=0.60368) | f0=0.74261 f1=0.72918
+  [xgb_bin    ] all=0.73851 (Acc@1=0.61253) | f0=0.74487 f1=0.73216
+  [cat_bin    ] all=0.73819 (Acc@1=0.61173) | f0=0.74474 f1=0.73163
+  [lgb_50     ] all=0.73822 (Acc@1=0.61129) | f0=0.74471 f1=0.73173
+  [eq_4way    ] all=0.73910 (Acc@1=0.61221) | f0=0.74556 f1=0.73265
+  [bin3_rnk   ] all=0.73917 (Acc@1=0.61211) | f0=0.74559 f1=0.73275
+  [heavy_tree ] all=0.73926 (Acc@1=0.61190) | f0=0.74588 f1=0.73265
+Fitting full-fold final models...
+Top 15 Binary importances: [('p01_entropy', 1375), ('cand_out_bg_logp', 1361), ('cand_out_ch_logp', 1105), ('cand_out_ch_logp_rel_diff', 1056), ('p01_share', 973), ('sup_pref1_keep', 955), ('w_all_votes', 939), ('p01_top2_p', 927), ('lev_mbr_all_sim', 894), ('wc', 856), ('lev_mbr_all_sim_rel_diff', 800), ('mbr_all_sim', 795), ('lev_mbr_prior_sim', 776), ('w_all_votes_rel_diff', 724), ('p01_sum_p', 712)]
+  [pair div_alpha=0.05] all=0.73933 (delta=+0.00007)
+  [pair div_alpha=0.10] all=0.73931 (delta=+0.00005)
+  [pair div_alpha=0.20] all=0.73918 (delta=-0.00008)
+  [pair div_alpha=0.35] all=0.73851 (delta=-0.00075)
+Chosen pair div_alpha=0.00
+
+=== Stage B: Fold 0 All-6-Prior Stack (r01..r08 + p01) ===
+  nest_fold 0 done in 192.5s
+  nest_fold 1 done in 189.1s
+  nest_fold 2 done in 167.4s
+  nest_fold 3 done in 179.1s
+  nest_fold 4 done in 149.5s
+  [lgb_bin    ] all=0.74422 (Acc@1=0.61696)
+  [lgb_rnk    ] all=0.74010 (Acc@1=0.60775)
+  [xgb_bin    ] all=0.74572 (Acc@1=0.61807)
+  [cat_bin    ] all=0.74493 (Acc@1=0.61824)
+  [lgb_50     ] all=0.74461 (Acc@1=0.61758)
+  [eq_4way    ] all=0.74598 (Acc@1=0.61807)
+  [bin3_rnk   ] all=0.74582 (Acc@1=0.61824)
+  [heavy_tree ] all=0.74588 (Acc@1=0.61807)
+Fitting full-fold final models...
+Top 15 Binary importances: [('cand_out_bg_logp', 1209), ('p01_entropy', 1195), ('cand_out_ch_logp_rel_diff', 1149), ('cand_out_ch_logp', 1053), ('p01_share', 994), ('w_all_votes', 904), ('lev_mbr_all_sim_rel_diff', 875), ('sup_pref1_keep', 833), ('p01_top2_p', 798), ('lev_mbr_all_sim', 798), ('mbr_all_sim_rel_diff', 796), ('p01_sum_p', 736), ('wc', 733), ('lev_mbr_prior_sim', 705), ('w_all_votes_rel_diff', 701)]
+  [Fold0 blend w_all6=0.00] Acc@1=0.61895 | Acc@2=0.74588
+  [Fold0 blend w_all6=0.25] Acc@1=0.61915 | Acc@2=0.74598
+  [Fold0 blend w_all6=0.35] Acc@1=0.61895 | Acc@2=0.74614
+  [Fold0 blend w_all6=0.50] Acc@1=0.61895 | Acc@2=0.74627
+  [Fold0 blend w_all6=0.65] Acc@1=0.61892 | Acc@2=0.74624
+  [Fold0 blend w_all6=0.75] Acc@1=0.61876 | Acc@2=0.74637
+  [Fold0 blend w_all6=1.00] Acc@1=0.61807 | Acc@2=0.74598
+
+FINAL CV SUMMARY | Fold 0=0.74637 (r11 baseline 0.74438, p01 0.73958) | Fold 1=0.73265 (p01 0.72637) | Mean=0.73951 | w_all6=0.75
+Saved C:\Coding\VS code\data science\Arkavidia task 3\submissions\sub_14_r12_20261201_multifold_reranker_v5.csv and metrics in 2987.0s.
