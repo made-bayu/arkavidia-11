@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/test_r08_20261130_transducer_v3.npy",
+  "run_id": "r08_20261130_transducer_v3",
+  "shape": [
+    4700,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 4700,
+  "fold": "all",
+  "seed": 42,
+  "producer": "scripts/train_r08_transducer_v3.py",
+  "sha256": "152720589c9a4e8aa290302201d7f67a43daaf6176d92b4868ac2c0995c43185",
+  "size_bytes": 2406528,
+  "status": "active",
+  "note": "Test predictions (pred_1, pred_2) aligned to sample_submission.csv row_id order."
+}

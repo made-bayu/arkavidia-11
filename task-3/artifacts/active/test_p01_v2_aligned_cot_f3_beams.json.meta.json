@@ -1,0 +1,14 @@
+{
+  "run_id": "p01_v2_aligned_cot_f3",
+  "kind": "test-pred",
+  "shape": "4700xtop4",
+  "dtype": "json",
+  "rows": 4700,
+  "fold": 3,
+  "seed": 45,
+  "producer": "kaggle_kernels/p01_v2_eval4/eval4_p01_v2.py (bayudiatmika/ark3-p01-v2-eval4)",
+  "sha256": "c007df4f91383a4f0895d464ebe3e5b7dae6d28449fe8dae6abf926b10218ff4",
+  "size_bytes": 635450,
+  "status": "active",
+  "note": "Fold-3 TTA-3 Top-4 test beam probabilities"
+}

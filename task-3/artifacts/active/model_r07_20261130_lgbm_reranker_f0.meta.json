@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/model_r07_20261130_lgbm_reranker_f0.joblib",
+  "run_id": "r07_20261130_lgbm_reranker",
+  "shape": null,
+  "dtype": "joblib",
+  "rows": 145522,
+  "fold": 0,
+  "seed": 42,
+  "producer": "scripts/train_reranker_f0.py",
+  "sha256": "5e674e585f163b508d075d49adf50d85b6f81649eb50fa78163d8a8acd0bcbf8",
+  "size_bytes": 1232916,
+  "status": "active",
+  "note": "LightGBM candidate reranker over r01,r02,r04,r05."
+}

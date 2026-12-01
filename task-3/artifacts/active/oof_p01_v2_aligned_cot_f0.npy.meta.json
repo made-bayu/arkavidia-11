@@ -1,0 +1,17 @@
+{
+  "run_id": "p01_v2_aligned_cot_f0",
+  "kind": "oof",
+  "shape": [
+    30600,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 30600,
+  "fold": 0,
+  "seed": 42,
+  "producer": "kaggle_kernels/p01_v2_aligned_cot_f0/run_p01_v2_f0.py (bayudiatmika/ark3-p01-v2-aligned-cot-f0)",
+  "sha256": "45d3be83d3218ae9b80c8671e2aec325c5bbb5c6d0b5434cf05684e6de514d58",
+  "size_bytes": 15667328,
+  "status": "active",
+  "note": "Fold-0 TTA-3 full T* OOF (Acc@1=0.60925, Acc@2=0.73958)"
+}

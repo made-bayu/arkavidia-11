@@ -1,0 +1,22 @@
+{
+  "run_id": "r04_20261130_ic_multiquery_f0",
+  "fold": 0,
+  "best_step": 15000,
+  "val_acc2_fast": 0.2108,
+  "T_style_fold0": {
+    "n": 30600,
+    "hits_at_1": 4616,
+    "hits_at_2": 6516,
+    "acc_at_1": 0.1508496732026144,
+    "acc_at_2": 0.21294117647058824
+  },
+  "TR_style_fold0_diag": {
+    "n": 1000,
+    "hits_at_1": 152,
+    "hits_at_2": 222,
+    "acc_at_1": 0.152,
+    "acc_at_2": 0.222
+  },
+  "n_params": 25436578,
+  "elapsed_sec": 14058.06
+}

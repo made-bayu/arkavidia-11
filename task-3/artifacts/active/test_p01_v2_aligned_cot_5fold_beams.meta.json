@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/test_p01_v2_aligned_cot_5fold_beams.json",
+  "run_id": "p01_v2_aligned_cot_5fold",
+  "shape": "4700xtop4",
+  "dtype": "json",
+  "rows": 4700,
+  "fold": "folds_01234",
+  "seed": 42,
+  "producer": "scripts/fuse_p01_test_beams.py --folds 0 1 2 3 4",
+  "sha256": "0075ec258cd9bad49c86e14d414540399c8319b84e941144265521ad65a2b4f7",
+  "size_bytes": 642701,
+  "status": "active",
+  "note": "Fused 5-fold p01_v2 normalized top-4 beams."
+}

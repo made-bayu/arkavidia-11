@@ -1,0 +1,14 @@
+{
+  "run_id": "p01_v2_aligned_cot_f1",
+  "kind": "model",
+  "shape": "ckpt(step=13252,38.71M)",
+  "dtype": "fp16/fp32",
+  "rows": 24480,
+  "fold": 1,
+  "seed": 43,
+  "producer": "kaggle_kernels/p01_v2_aligned_cot_f1/run_p01_v2_f1.py (bayudiatmika/ark3-p01-v2-aligned-cot-f1)",
+  "sha256": "21af390f48c30a34b9f87138c4db58daf2f32c1ba112aaabc5b4a03b7a375dcf",
+  "size_bytes": 464609695,
+  "status": "active",
+  "note": "Best step-13252 Fold-1 p01_v2 checkpoint (0.72637 T* OOF)"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "bayudiatmika/ark3-p03-byt5-small-f0",
+  "title": "ark3 p03 byt5 small f0",
+  "code_file": "train_p03_byt5_small_f0.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [
+    "bayudiatmika/ark3-folds-seed42",
+    "bayudiatmika/ark3-byt5-small"
+  ],
+  "competition_sources": [
+    "task-3-datavidia-11-0"
+  ],
+  "kernel_sources": []
+}

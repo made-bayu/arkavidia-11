@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/metrics_r00_20261130_unigram_char_ref.json",
+  "run_id": "r00_20261130_unigram_char_ref",
+  "shape": null,
+  "dtype": "json",
+  "rows": null,
+  "fold": "5-fold",
+  "seed": 42,
+  "producer": "scripts/train_baseline.py --run r00_20261130_unigram_char_ref",
+  "sha256": "626a6936b828e755b2ebf934d92847e86bbcc1157447462b89845c7b805acd62",
+  "size_bytes": 2839,
+  "status": "active",
+  "note": "5-fold OOF metrics summary for r00_20261130_unigram_char_ref."
+}

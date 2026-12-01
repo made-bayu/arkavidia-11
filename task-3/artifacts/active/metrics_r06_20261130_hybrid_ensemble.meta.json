@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/metrics_r06_20261130_hybrid_ensemble.json",
+  "run_id": "r06_20261130_hybrid_ensemble",
+  "shape": null,
+  "dtype": "json",
+  "rows": null,
+  "fold": 0,
+  "seed": 42,
+  "producer": "scripts/eval_and_ensemble_f0.py",
+  "sha256": "6edc78f916612c55acf312f53d7efdb2491ebcb8c97532af2a7aa9e0354c7172",
+  "size_bytes": 1087,
+  "status": "active",
+  "note": "Fold 0 ensemble metrics (best_heavy)."
+}

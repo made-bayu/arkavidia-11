@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/model_r00_20261130_unigram_char_ref_f2.joblib",
+  "run_id": "r00_20261130_unigram_char_ref",
+  "shape": null,
+  "dtype": "joblib",
+  "rows": 318240,
+  "fold": 2,
+  "seed": 42,
+  "producer": "scripts/train_baseline.py --run r00_20261130_unigram_char_ref",
+  "sha256": "29313666de9f19562d850d1c051f045d78e9d3b78fb8c36934cbae6d363bb192",
+  "size_bytes": 4412,
+  "status": "active",
+  "note": "Fold-smoothed per-task unigram character substitution reference (fold 2 fit on 24,480 tasks)"
+}

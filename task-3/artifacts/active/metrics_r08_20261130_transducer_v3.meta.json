@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/metrics_r08_20261130_transducer_v3.json",
+  "run_id": "r08_20261130_transducer_v3",
+  "shape": null,
+  "dtype": "json",
+  "rows": null,
+  "fold": "5-fold",
+  "seed": 42,
+  "producer": "scripts/train_r08_transducer_v3.py",
+  "sha256": "df6d091f80e3a51495566815b7fd99419458e68fa64924c8fcd500fd278a7b09",
+  "size_bytes": 2703,
+  "status": "active",
+  "note": "5-fold OOF metrics summary for r08_20261130_transducer_v3."
+}

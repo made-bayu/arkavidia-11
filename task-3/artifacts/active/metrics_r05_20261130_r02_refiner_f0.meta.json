@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/metrics_r05_20261130_r02_refiner_f0.json",
+  "run_id": "r05_20261130_r02_refiner_f0",
+  "shape": null,
+  "dtype": "json",
+  "rows": null,
+  "fold": 0,
+  "seed": 202,
+  "producer": "kaggle_kernels/r05_r02_refiner_f0/train_r05_r02_refiner_f0.py",
+  "sha256": "69d9f8b5af8816ab21c0334d46be7bac144916aaffe4add9f9a01a354f4a6097",
+  "size_bytes": 364,
+  "status": "active",
+  "note": "Downloaded from Kaggle bayudiatmika/ark3-r05-r02-refiner-f0 (metrics_r05_20261130_r02_refiner_f0.json)."
+}

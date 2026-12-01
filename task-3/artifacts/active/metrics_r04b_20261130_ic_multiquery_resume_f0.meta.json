@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/metrics_r04b_20261130_ic_multiquery_resume_f0.json",
+  "run_id": "r04b_20261130_ic_multiquery_resume_f0",
+  "shape": null,
+  "dtype": "json",
+  "rows": null,
+  "fold": 0,
+  "seed": 303,
+  "producer": "kaggle_kernels/r04b_ic_multiquery_resume_f0/train_r04b_ic_multiquery_resume_f0.py",
+  "sha256": "c47cca64f574c5424e49ffcc8716966a8e8402372f8b7b7090cb85ed816160c5",
+  "size_bytes": 476,
+  "status": "active",
+  "note": "Downloaded from Kaggle bayudiatmika/ark3-r04b-ic-multiquery-resume-f0."
+}

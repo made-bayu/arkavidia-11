@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/model_r11_20261201_lgbm_reranker_v4_f0.joblib",
+  "run_id": "r11_20261201_lgbm_reranker_v4",
+  "shape": null,
+  "dtype": "joblib",
+  "rows": 275777,
+  "fold": 0,
+  "seed": 42,
+  "producer": "scripts/train_reranker_v3_f0.py",
+  "sha256": "d13ac2525027febc8ee551a17c453de14bc1e6392330de6039b6c48cd7dca4f5",
+  "size_bytes": 8356799,
+  "status": "active",
+  "note": "Reranker v3 (v4) over ['r01', 'r02', 'r04', 'r04b', 'r05', 'r08'] + p01_v2."
+}

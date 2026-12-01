@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/test_r05_20261130_r02_refiner_f0.npy",
+  "run_id": "r05_20261130_r02_refiner_f0",
+  "shape": [
+    4700,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 4700,
+  "fold": 0,
+  "seed": 202,
+  "producer": "kaggle_kernels/r05_r02_refiner_f0/train_r05_r02_refiner_f0.py",
+  "sha256": "ea5db0c94620e142ea345fcbdbc4831a0ab82e71ca0429cc1b7d42eb23128b4f",
+  "size_bytes": 2406528,
+  "status": "active",
+  "note": "Downloaded from Kaggle bayudiatmika/ark3-r05-r02-refiner-f0 (test_r05_20261130_r02_refiner_f0.npy)."
+}

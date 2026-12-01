@@ -1,0 +1,22 @@
+{
+  "run_id": "r04b_20261130_ic_multiquery_resume_f0",
+  "fold": 0,
+  "resume_from_step": 15000,
+  "best_resume_step": 13500,
+  "val_acc2_fast": 0.219,
+  "T_style_fold0": {
+    "n": 30600,
+    "hits_at_1": 4900,
+    "hits_at_2": 6855,
+    "acc_at_1": 0.16013071895424835,
+    "acc_at_2": 0.22401960784313726
+  },
+  "TR_style_fold0_diag": {
+    "n": 1000,
+    "hits_at_1": 162,
+    "hits_at_2": 237,
+    "acc_at_1": 0.162,
+    "acc_at_2": 0.237
+  },
+  "elapsed_sec": 14534.94
+}

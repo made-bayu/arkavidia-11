@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/test_r04b_20261130_ic_multiquery_resume_f0.npy",
+  "run_id": "r04b_20261130_ic_multiquery_resume_f0",
+  "shape": [
+    4700,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 4700,
+  "fold": 0,
+  "seed": 303,
+  "producer": "kaggle_kernels/r04b_ic_multiquery_resume_f0/train_r04b_ic_multiquery_resume_f0.py",
+  "sha256": "e647051488b296afb1015c361ffb67680ded6964fb46342813778c24d26b8cad",
+  "size_bytes": 2406528,
+  "status": "active",
+  "note": "Test predictions from r04b."
+}

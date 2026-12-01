@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/test_p01_v2_aligned_cot_5fold.npy",
+  "run_id": "p01_v2_aligned_cot_5fold",
+  "shape": [
+    4700,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 4700,
+  "fold": "folds_01234",
+  "seed": 42,
+  "producer": "scripts/fuse_p01_test_beams.py --folds 0 1 2 3 4",
+  "sha256": "55a33565637904e45aeb6074bb0b8100507a70d9b0342c42435780b818bc5f9f",
+  "size_bytes": 2406528,
+  "status": "active",
+  "note": "Fused 5-fold p01_v2 TTA-3 test predictions."
+}

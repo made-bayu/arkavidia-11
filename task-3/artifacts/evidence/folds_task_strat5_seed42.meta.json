@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/evidence/folds_task_strat5_seed42.csv",
+  "run_id": "folds_task_strat5_seed42",
+  "shape": [
+    30600,
+    5
+  ],
+  "dtype": "csv",
+  "rows": 30600,
+  "fold": "5-fold",
+  "seed": 42,
+  "producer": "scripts/make_folds.py",
+  "sha256": "b058f851c43e3f9aa1f86337605d149d597568dade31a3798fe2d4119cef8c65",
+  "size_bytes": 793058,
+  "status": "evidence",
+  "note": "Canonical 5-fold StratifiedKFold (seed=42) over 30,600 train tasks using row_idx 0..7 structural properties + test TR flag."
+}

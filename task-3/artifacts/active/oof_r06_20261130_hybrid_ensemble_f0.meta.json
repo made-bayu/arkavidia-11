@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/oof_r06_20261130_hybrid_ensemble_f0.npy",
+  "run_id": "r06_20261130_hybrid_ensemble",
+  "shape": [
+    30600,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 30600,
+  "fold": 0,
+  "seed": 42,
+  "producer": "scripts/eval_and_ensemble_f0.py",
+  "sha256": "98611572fec1875ab82b9423db677e9d4019aa962841585fc96c20d45c1ce773",
+  "size_bytes": 15667328,
+  "status": "active",
+  "note": "Fold 0 ensemble (best_heavy) over ['r05', 'r02', 'r01', 'r04']."
+}

@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/model_r08_20261130_transducer_v3_f0.joblib",
+  "run_id": "r08_20261130_transducer_v3",
+  "shape": null,
+  "dtype": "joblib",
+  "rows": 318240,
+  "fold": 0,
+  "seed": 42,
+  "producer": "scripts/train_r08_transducer_v3.py",
+  "sha256": "1c98d74648bf321dbd10d37923a6cd8ef3ba40f817ad092b93b54b9d5922028f",
+  "size_bytes": 16130,
+  "status": "active",
+  "note": "PerTaskTransducerV3 fold 0 fit on 24,480 tasks"
+}

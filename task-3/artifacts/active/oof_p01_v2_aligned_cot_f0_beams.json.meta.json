@@ -1,0 +1,14 @@
+{
+  "run_id": "p01_v2_aligned_cot_f0",
+  "kind": "oof",
+  "shape": "30600xtop4",
+  "dtype": "json",
+  "rows": 30600,
+  "fold": 0,
+  "seed": 42,
+  "producer": "kaggle_kernels/p01_v2_aligned_cot_f0/run_p01_v2_f0.py (bayudiatmika/ark3-p01-v2-aligned-cot-f0)",
+  "sha256": "ffed0fb2a298efa7805fae3af29234932e065af0da358b5b3b487e3e3a4648a4",
+  "size_bytes": 4150937,
+  "status": "active",
+  "note": "Fold-0 TTA-3 Top-4 fused beam probabilities"
+}

@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/test_r10_20261130_lgbm_reranker_v3.npy",
+  "run_id": "r10_20261130_lgbm_reranker_v3",
+  "shape": [
+    4700,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 4700,
+  "fold": 0,
+  "seed": 42,
+  "producer": "scripts/train_reranker_v2_f0.py",
+  "sha256": "ba5f59d54f943a9b6a13d6060e6020e1fe11b5a6b3dfb5a0284e0ae4cd70d55a",
+  "size_bytes": 2406528,
+  "status": "active",
+  "note": "Reranker v2 test predictions."
+}

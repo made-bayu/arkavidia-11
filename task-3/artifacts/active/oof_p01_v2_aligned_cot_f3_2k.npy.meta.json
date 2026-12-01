@@ -1,0 +1,17 @@
+{
+  "run_id": "p01_v2_aligned_cot_f3",
+  "kind": "oof",
+  "shape": [
+    2000,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 2000,
+  "fold": 3,
+  "seed": 45,
+  "producer": "Colab T4 session + continuation",
+  "sha256": "11d892d623996c318db585990becebe8da9626b2716e66df3d80e282b93e9875",
+  "size_bytes": 1024128,
+  "status": "active",
+  "note": "Fold-3 pilot 2k OOF at step 13026 (0.68150)"
+}

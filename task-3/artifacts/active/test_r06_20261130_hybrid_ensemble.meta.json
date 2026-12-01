@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/test_r06_20261130_hybrid_ensemble.npy",
+  "run_id": "r06_20261130_hybrid_ensemble",
+  "shape": [
+    4700,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 4700,
+  "fold": 0,
+  "seed": 42,
+  "producer": "scripts/eval_and_ensemble_f0.py",
+  "sha256": "a3d391b6015ccbfd2030ce805a48178effd34c9e77f3394e44b39ccd3f2171a7",
+  "size_bytes": 2406528,
+  "status": "active",
+  "note": "Test ensemble (best_heavy) over ['r05', 'r02', 'r01', 'r04']."
+}

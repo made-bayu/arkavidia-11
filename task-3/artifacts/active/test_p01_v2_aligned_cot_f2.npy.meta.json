@@ -1,0 +1,17 @@
+{
+  "run_id": "p01_v2_aligned_cot_f2",
+  "kind": "test-pred",
+  "shape": [
+    4700,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 4700,
+  "fold": 2,
+  "seed": 42,
+  "producer": "kaggle_kernels/p01_v2_f2_boost/run_p01_v2_f2_boost.py (bayudiatmika/ark3-p01-v2-f2-boost)",
+  "sha256": "e886b156d00341559ba6e9685526537d744231921035e291088743109ccec854",
+  "size_bytes": 2406528,
+  "status": "active",
+  "note": "Fold-2 TTA-3 test predictions (4700x2)"
+}

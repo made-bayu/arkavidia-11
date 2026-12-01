@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/model_r04b_20261130_ic_multiquery_resume_f0.pt",
+  "run_id": "r04b_20261130_ic_multiquery_resume_f0",
+  "shape": null,
+  "dtype": "pytorch_ckpt",
+  "rows": null,
+  "fold": 0,
+  "seed": 303,
+  "producer": "kaggle_kernels/r04b_ic_multiquery_resume_f0/train_r04b_ic_multiquery_resume_f0.py",
+  "sha256": "e3b324bfd3e106abebc11362d8a4f6b2a3fd65b16591c418eaae0db6e4ce0b7f",
+  "size_bytes": 101824893,
+  "status": "active",
+  "note": "Best checkpoint (effective step 28500, val_acc2_fast=0.2190)."
+}

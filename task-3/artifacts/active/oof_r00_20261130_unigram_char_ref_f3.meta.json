@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/oof_r00_20261130_unigram_char_ref_f3.npy",
+  "run_id": "r00_20261130_unigram_char_ref",
+  "shape": [
+    30600,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 30600,
+  "fold": 3,
+  "seed": 42,
+  "producer": "scripts/train_baseline.py --run r00_20261130_unigram_char_ref",
+  "sha256": "cb85c6a0849b9442734289f2e646db204e024f61b60945e10a791437c57b7a13",
+  "size_bytes": 15667328,
+  "status": "active",
+  "note": "T*-style OOF predictions (pred_1, pred_2) for fold 3 sorted by task_id, row_idx 8..12."
+}

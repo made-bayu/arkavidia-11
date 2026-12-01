@@ -1,0 +1,16 @@
+# Submission Ledger — `task-3-datavidia-11-0`
+
+| ID | File | Run ID | OOF Acc@2 | Public Score (30% split) | Date | Status |
+|---|---|---|---|---|---|---|
+| sub_01 | `submissions/sub_01_r01_20261130_transducer_baseline.csv` | `r01_20261130_transducer_baseline` | `0.27334 ± 0.00326` (5-fold) / `0.30460` (TR\*) | `0.30141` | 2026-11-30 | submitted_public_30pct |
+| sub_02 | `submissions/sub_02_r02_20261130_transducer_v2.csv` | `r02_20261130_transducer_v2` | `0.33384 ± 0.00367` (5-fold) / `0.37380` (TR\*) | pending | 2026-11-30 | ready_for_upload |
+| sub_04 | `submissions/sub_04_r04_20261130_ic_multiquery_f0.csv` | `r04_20261130_ic_multiquery_f0` | `0.21294` (Fold 0) / `0.22200` (TR\*) | pending | 2026-11-30 | archive_component |
+| sub_05 | `submissions/sub_05_r05_20261130_r02_refiner_f0.csv` | `r05_20261130_r02_refiner_f0` | `0.33768` (Fold 0) | pending | 2026-11-30 | ready_for_upload |
+| sub_06 | `submissions/sub_06_r06_20261130_hybrid_ensemble.csv` | `r06_20261130_hybrid_ensemble` | `0.35905` (Fold 0, 4-model blend) | pending | 2026-11-30 | ready_for_upload |
+| sub_07 | `submissions/sub_07_r07_20261130_lgbm_reranker.csv` | `r07_20261130_lgbm_reranker` | `0.37314` (Nested Fold 0 CV) | pending | 2026-11-30 | ready_for_upload |
+| sub_09 | `submissions/sub_09_r08_20261130_transducer_v3.csv` | `r08_20261130_transducer_v3` | `0.37671 ± 0.00302` (5-fold) / `0.41220` (TR\*) | pending | 2026-11-30 | ready_for_upload |
+| sub_10 | `submissions/sub_10_r09_20261130_lgbm_reranker_v2.csv` | `r09_20261130_lgbm_reranker_v2` | `0.39889` (Nested Fold 0 CV) | pending | 2026-11-30 | ready_for_upload |
+| sub_08 | `submissions/sub_08_r04b_20261130_ic_multiquery_resume_f0.csv` | `r04b_20261130_ic_multiquery_resume_f0` | `0.22402` (Fold 0) / `0.23700` (TR\*) | pending | 2026-11-30 | archive_component |
+| sub_11 | `submissions/sub_11_r10_20261130_lgbm_reranker_v3.csv` | `r10_20261130_lgbm_reranker_v3` | `0.40183` (Nested Fold 0 CV) | `0.46524` | 2026-11-30 | submitted_public_30pct |
+| sub_12 | `submissions/sub_12_p01_v2_aligned_cot_5fold.csv` | `p01_v2_aligned_cot_5fold` | `0.73298 ± 0.00660` (`f0+f1` full `T*`) | pending | 2026-12-01 | verified_ready_for_upload |
+| sub_13 | `submissions/sub_13_r11_20261201_lgbm_reranker_v4.csv` | `r11_20261201_lgbm_reranker_v4` | `0.74438` (Nested Fold 0 CV) | pending | 2026-12-01 | verified_ready_for_upload |

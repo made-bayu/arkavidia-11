@@ -1,0 +1,14 @@
+{
+  "path": "reports/eda_and_baseline_pipeline_report.pdf",
+  "run_id": "report_eda_baseline_v1",
+  "shape": null,
+  "dtype": "pdf",
+  "rows": null,
+  "fold": "5-fold",
+  "seed": 42,
+  "producer": "scripts/build_report_pdf.py",
+  "sha256": "8a63282103e9993471dc493159b174ba7b7dadf3ab344e90a8d242110128f7b2",
+  "size_bytes": 537064,
+  "status": "evidence",
+  "note": "EDA and Day-0 non-LLM transducer pipeline report rendered via chrome.exe."
+}

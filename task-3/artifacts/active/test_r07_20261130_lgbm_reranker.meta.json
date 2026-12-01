@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/test_r07_20261130_lgbm_reranker.npy",
+  "run_id": "r07_20261130_lgbm_reranker",
+  "shape": [
+    4700,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 4700,
+  "fold": 0,
+  "seed": 42,
+  "producer": "scripts/train_reranker_f0.py",
+  "sha256": "65bbcc380f69c48dbbcdcd6ce00e88a6fc9d65a0eb84b6425fd1bbfb2c82b9ec",
+  "size_bytes": 2406528,
+  "status": "active",
+  "note": "Test predictions from Fold 0 reranker."
+}

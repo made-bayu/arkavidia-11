@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/model_r01_20261130_transducer_baseline_f1.joblib",
+  "run_id": "r01_20261130_transducer_baseline",
+  "shape": null,
+  "dtype": "joblib",
+  "rows": 318240,
+  "fold": 1,
+  "seed": 42,
+  "producer": "scripts/train_baseline.py --run r01_20261130_transducer_baseline",
+  "sha256": "7312fe1c57916ad4a186ec0eda2aa20d741a92b384e6e44edd244142b93f4bba",
+  "size_bytes": 16134,
+  "status": "active",
+  "note": "Structural wrapper + core transform + state-aware character transducer baseline (fold 1 fit on 24,480 tasks)"
+}

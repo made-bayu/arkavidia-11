@@ -1,0 +1,18 @@
+{
+  "id": "bayudiatmika/ark3-p01-v2-eval4",
+  "title": "ark3 p01 v2 eval4",
+  "code_file": "eval4_p01_v2.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "false",
+  "dataset_sources": [
+    "bayudiatmika/ark3-folds-seed42",
+    "bayudiatmika/ark3-p01-ckpts"
+  ],
+  "competition_sources": [
+    "task-3-datavidia-11-0"
+  ],
+  "keywords": []
+}

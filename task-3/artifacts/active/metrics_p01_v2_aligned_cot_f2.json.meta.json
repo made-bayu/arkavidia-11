@@ -1,0 +1,14 @@
+{
+  "run_id": "p01_v2_aligned_cot_f2",
+  "kind": "metrics",
+  "shape": "json",
+  "dtype": "json",
+  "rows": 350,
+  "fold": 2,
+  "seed": 42,
+  "producer": "kaggle_kernels/p01_v2_f2_boost/run_p01_v2_f2_boost.py (bayudiatmika/ark3-p01-v2-f2-boost)",
+  "sha256": "86f93685491dde4cf693a73bbd974be8c79904be06cd38f99feb8dcd865581d6",
+  "size_bytes": 288,
+  "status": "active",
+  "note": "Fold-2 boost training metrics JSON"
+}

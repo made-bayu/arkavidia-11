@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/evidence/eda_summary_v1.json",
+  "run_id": "eda_v1",
+  "shape": null,
+  "dtype": "json",
+  "rows": null,
+  "fold": "all",
+  "seed": null,
+  "producer": "scripts/run_eda.py",
+  "sha256": "eb2615ac6feeffcb031186198c3fad77e3908a73c9121375c25e2897b233f3bc",
+  "size_bytes": 7089,
+  "status": "evidence",
+  "note": "Comprehensive EDA summary across all 30,600 train tasks and 1,000 test tasks."
+}

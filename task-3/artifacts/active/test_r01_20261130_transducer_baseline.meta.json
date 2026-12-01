@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/test_r01_20261130_transducer_baseline.npy",
+  "run_id": "r01_20261130_transducer_baseline",
+  "shape": [
+    4700,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 4700,
+  "fold": "all",
+  "seed": 42,
+  "producer": "scripts/train_baseline.py",
+  "sha256": "c3a9bddf8fbf82e1c108e76517718b2401305e9f184398f2133ecd0883aac6e6",
+  "size_bytes": 2406528,
+  "status": "active",
+  "note": "Test predictions (pred_1, pred_2) aligned to sample_submission.csv row_id order."
+}

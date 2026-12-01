@@ -1,0 +1,16 @@
+{
+  "run_id": "r05_20261130_r02_refiner_f0",
+  "fold": 0,
+  "best_step": 11000,
+  "val_acc2_fast": 0.3312,
+  "r02_draft_fold0_acc2": 0.3347058823529412,
+  "T_style_fold0": {
+    "n": 30600,
+    "hits_at_1": 7917,
+    "hits_at_2": 10333,
+    "acc_at_1": 0.25872549019607843,
+    "acc_at_2": 0.3376797385620915
+  },
+  "n_params": 25458084,
+  "elapsed_sec": 9180.32
+}

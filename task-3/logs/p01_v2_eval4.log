@@ -1,0 +1,32 @@
+[{"stream_name":"stdout","time":8.417526472,"data":"Found script=/kaggle/input/datasets/bayudiatmika/ark3-p01-ckpts/train_p01_v2_aligned_cot.py | gpus=2 | ckpts={0: '/kaggle/input/datasets/bayudiatmika/ark3-p01-ckpts/model_f0.pt', 1: '/kaggle/input/datasets/bayudiatmika/ark3-p01-ckpts/model_f1.pt', 3: '/kaggle/input/datasets/bayudiatmika/ark3-p01-ckpts/model_f3.pt', 4: '/kaggle/input/datasets/bayudiatmika/ark3-p01-ckpts/model_f4.pt'}\n"}
+,{"stream_name":"stdout","time":8.417668023,"data":"Launching f0 on GPU 0...\n"}
+,{"stream_name":"stdout","time":8.41845959,"data":"Launching f1 on GPU 1...\n"}
+,{"stream_name":"stdout","time":16.870850945,"data":"p01_v2_aligned_cot f0 | device=cuda:0 | world=1 | amp=torch.float16 | params=38,707,200 | train_tasks=24480 | pilot_q=2000\n"}
+,{"stream_name":"stdout","time":16.87091352,"data":"p01_v2_aligned_cot f1 | device=cuda:0 | world=1 | amp=torch.float16 | params=38,707,200 | train_tasks=24480 | pilot_q=2000\n"}
+,{"stream_name":"stdout","time":18.390408305,"data":"Unit test PASSED: v2 KV-cache + wlen/revcidx max_diff=6.85e-07\n"}
+,{"stream_name":"stdout","time":18.390443275,"data":"Unit test PASSED: v2 KV-cache + wlen/revcidx max_diff=5.07e-07\n"}
+,{"stream_name":"stdout","time":26.370671805,"data":"Resumed from /kaggle/input/datasets/bayudiatmika/ark3-p01-ckpts/model_f0.pt at step=15756, best_acc2=0.74571\n"}
+,{"stream_name":"stdout","time":26.991607746,"data":"Resumed from /kaggle/input/datasets/bayudiatmika/ark3-p01-ckpts/model_f1.pt at step=13252, best_acc2=0.68286\n"}
+,{"stream_name":"stdout","time":1728.98526189,"data":"Saved test submission /kaggle/working/sub_p01_v2_aligned_cot_f1.csv: shape=(4700, 3)\n"}
+,{"stream_name":"stdout","time":1751.327420881,"data":"Saved test submission /kaggle/working/sub_p01_v2_aligned_cot_f0.csv: shape=(4700, 3)\n"}
+,{"stream_name":"stdout","time":1752.173167686,"data":"Completed test inference for f0\n"}
+,{"stream_name":"stdout","time":1752.173208774,"data":"Completed test inference for f1\n"}
+,{"stream_name":"stdout","time":1752.173450666,"data":"Launching f3 on GPU 0...\n"}
+,{"stream_name":"stdout","time":1752.174190696,"data":"Launching f4 on GPU 1...\n"}
+,{"stream_name":"stdout","time":1757.04176015,"data":"p01_v2_aligned_cot f4 | device=cuda:0 | world=1 | amp=torch.float16 | params=38,707,200 | train_tasks=24480 | pilot_q=2000\n"}
+,{"stream_name":"stdout","time":1757.048071574,"data":"p01_v2_aligned_cot f3 | device=cuda:0 | world=1 | amp=torch.float16 | params=38,707,200 | train_tasks=24480 | pilot_q=2000\n"}
+,{"stream_name":"stdout","time":1757.394792835,"data":"Unit test PASSED: v2 KV-cache + wlen/revcidx max_diff=4.17e-07\n"}
+,{"stream_name":"stdout","time":1757.39641526,"data":"Unit test PASSED: v2 KV-cache + wlen/revcidx max_diff=4.14e-07\n"}
+,{"stream_name":"stdout","time":1761.202185369,"data":"Resumed from /kaggle/input/datasets/bayudiatmika/ark3-p01-ckpts/model_f4.pt at step=17420, best_acc2=0.67143\n"}
+,{"stream_name":"stdout","time":1761.633398439,"data":"Resumed from /kaggle/input/datasets/bayudiatmika/ark3-p01-ckpts/model_f3.pt at step=17021, best_acc2=0.75714\n"}
+,{"stream_name":"stdout","time":3451.651008727,"data":"Saved test submission /kaggle/working/sub_p01_v2_aligned_cot_f4.csv: shape=(4700, 3)\n"}
+,{"stream_name":"stdout","time":3483.581869079,"data":"Saved test submission /kaggle/working/sub_p01_v2_aligned_cot_f3.csv: shape=(4700, 3)\n"}
+,{"stream_name":"stdout","time":3484.365702193,"data":"Completed test inference for f3\n"}
+,{"stream_name":"stdout","time":3484.365734157,"data":"Completed test inference for f4\n"}
+,{"stream_name":"stderr","time":3487.022706093,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3487.022759955,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3487.313299064,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3487.313343344,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3488.270592269,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3489.298083018,"data":"[NbConvertApp] Writing 280740 bytes to __results__.html\n"}
+]

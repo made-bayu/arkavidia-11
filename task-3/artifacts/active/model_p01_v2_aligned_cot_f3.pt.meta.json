@@ -1,0 +1,14 @@
+{
+  "run_id": "p01_v2_aligned_cot_f3",
+  "kind": "model",
+  "shape": "ckpt(step=17021,38.71M)",
+  "dtype": "fp16/fp32",
+  "rows": 24480,
+  "fold": 3,
+  "seed": 45,
+  "producer": "Colab T4 session + continuation",
+  "sha256": "5070ad5a256bdffbc233505e503cf51142db114fa0e9af9dab5a87cc3119934f",
+  "size_bytes": 464610847,
+  "status": "active",
+  "note": "Best step-17021 Fold-3 p01_v2 checkpoint (fast_acc2=0.75714)"
+}

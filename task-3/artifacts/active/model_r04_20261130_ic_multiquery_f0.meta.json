@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/model_r04_20261130_ic_multiquery_f0.pt",
+  "run_id": "r04_20261130_ic_multiquery_f0",
+  "shape": null,
+  "dtype": "pt",
+  "rows": null,
+  "fold": 0,
+  "seed": 101,
+  "producer": "kaggle_kernels/r04_ic_multiquery_f0/train_r04_ic_multiquery_f0.py",
+  "sha256": "6514741ecca083307d6b5b9cb9307ee9eeb0b4abfae36cffb5224f67eb2899a6",
+  "size_bytes": 101823285,
+  "status": "active",
+  "note": "Downloaded from Kaggle bayudiatmika/ark3-r04-ic-multiquery-f0 (model_r04_20261130_ic_multiquery_f0.pt)."
+}

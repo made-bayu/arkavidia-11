@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/oof_r04b_20261130_ic_multiquery_resume_f0.npy",
+  "run_id": "r04b_20261130_ic_multiquery_resume_f0",
+  "shape": [
+    30600,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 30600,
+  "fold": 0,
+  "seed": 303,
+  "producer": "kaggle_kernels/r04b_ic_multiquery_resume_f0/train_r04b_ic_multiquery_resume_f0.py",
+  "sha256": "5bd3214c8e8a2f5efbbb780ef7c0d246c0f45fb27d530799ce16a128c569e6ce",
+  "size_bytes": 15667328,
+  "status": "active",
+  "note": "Fold 0 T*-style OOF predictions from r04b."
+}

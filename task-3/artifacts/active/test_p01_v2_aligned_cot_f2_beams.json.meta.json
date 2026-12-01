@@ -1,0 +1,17 @@
+{
+  "run_id": "p01_v2_aligned_cot_f2",
+  "kind": "test-pred",
+  "shape": [
+    4700,
+    4
+  ],
+  "dtype": "json",
+  "rows": 4700,
+  "fold": 2,
+  "seed": 42,
+  "producer": "kaggle_kernels/p01_v2_f2_boost/run_p01_v2_f2_boost.py (bayudiatmika/ark3-p01-v2-f2-boost)",
+  "sha256": "01cf11341a4d72aca9191b9c70a3e81a44580271d0da05317fdad62c9af660ed",
+  "size_bytes": 633993,
+  "status": "active",
+  "note": "Fold-2 TTA-3 test beam candidates (4700 queries)"
+}

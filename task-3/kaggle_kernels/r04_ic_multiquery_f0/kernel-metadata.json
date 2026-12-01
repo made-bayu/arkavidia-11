@@ -1,0 +1,18 @@
+{
+  "id": "bayudiatmika/ark3-r04-ic-multiquery-f0",
+  "title": "ark3 r04 ic multiquery f0",
+  "code_file": "train_r04_ic_multiquery_f0.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [
+    "bayudiatmika/ark3-folds-seed42"
+  ],
+  "competition_sources": [
+    "task-3-datavidia-11-0"
+  ],
+  "kernel_sources": []
+}

@@ -1,0 +1,22 @@
+# Large model checkpoints (>100 MB GitHub limit; indexed in ARTIFACTS.md + .meta.json)
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.zip
+
+# Raw competition data & transient staging/scratch/archive folders
+task-3-datavidia-11-0/
+kaggle_datasets/
+artifacts/staging/
+artifacts/scratch/
+artifacts/archive/
+f3 f4/
+
+# Python / Jupyter caches & credentials
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+*credentials*
+kaggle.json

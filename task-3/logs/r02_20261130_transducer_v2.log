@@ -1,0 +1,10 @@
+=== Running r02_20261130_transducer_v2 (PerTaskTransducerV2) ===
+  Fold 0 (104.2s): T*-style Acc@1=0.25516 Acc@2=0.33471 | TR*-style Acc@1=0.30000 Acc@2=0.38200
+  Fold 1 (97.3s): T*-style Acc@1=0.26180 Acc@2=0.33971 | TR*-style Acc@1=0.28300 Acc@2=0.37300
+  Fold 2 (90.3s): T*-style Acc@1=0.25088 Acc@2=0.32824 | TR*-style Acc@1=0.28800 Acc@2=0.37700
+  Fold 3 (101.0s): T*-style Acc@1=0.25683 Acc@2=0.33366 | TR*-style Acc@1=0.29600 Acc@2=0.36500
+  Fold 4 (98.9s): T*-style Acc@1=0.25739 Acc@2=0.33291 | TR*-style Acc@1=0.27200 Acc@2=0.37200
+
+[SUMMARY r02_20261130_transducer_v2] T* Acc@1=0.25641 | T* Acc@2=0.33384 +/- 0.00367 | TR* Acc@2=0.37380 +/- 0.00564
+Saved submission: C:\Coding\VS code\data science\Arkavidia task 3\submissions\sub_02_r02_20261130_transducer_v2.csv (4700 rows)
+Total elapsed: 527.9s

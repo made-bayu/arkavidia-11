@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/metrics_r10_20261130_lgbm_reranker_v3.json",
+  "run_id": "r10_20261130_lgbm_reranker_v3",
+  "shape": null,
+  "dtype": "json",
+  "rows": null,
+  "fold": 0,
+  "seed": 42,
+  "producer": "scripts/train_reranker_v2_f0.py",
+  "sha256": "f4a609648b05951073eada24659df0770c531a3dbc5bfbb37abc542334185e81",
+  "size_bytes": 1012,
+  "status": "active",
+  "note": "Nested-CV reranker v2 metrics."
+}

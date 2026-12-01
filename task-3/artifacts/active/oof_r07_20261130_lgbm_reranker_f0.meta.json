@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/oof_r07_20261130_lgbm_reranker_f0.npy",
+  "run_id": "r07_20261130_lgbm_reranker",
+  "shape": [
+    30600,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 30600,
+  "fold": 0,
+  "seed": 42,
+  "producer": "scripts/train_reranker_f0.py",
+  "sha256": "4b5f55e6782ac3562e60db0006347b8036bd489b5ed3b8b33acc36facfd802de",
+  "size_bytes": 15667328,
+  "status": "active",
+  "note": "Nested-CV Fold 0 OOF reranker preds."
+}

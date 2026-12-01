@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/metrics_r01_20261130_transducer_baseline.json",
+  "run_id": "r01_20261130_transducer_baseline",
+  "shape": null,
+  "dtype": "json",
+  "rows": null,
+  "fold": "5-fold",
+  "seed": 42,
+  "producer": "scripts/train_baseline.py --run r01_20261130_transducer_baseline",
+  "sha256": "df200aedf9aeb3abefd75214e25c4af365a20589dd23cf74f1fc9bba48d3bed0",
+  "size_bytes": 2836,
+  "status": "active",
+  "note": "5-fold OOF metrics summary for r01_20261130_transducer_baseline."
+}

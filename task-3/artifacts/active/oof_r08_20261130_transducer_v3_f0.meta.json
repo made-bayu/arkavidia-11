@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/oof_r08_20261130_transducer_v3_f0.npy",
+  "run_id": "r08_20261130_transducer_v3",
+  "shape": [
+    30600,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 30600,
+  "fold": 0,
+  "seed": 42,
+  "producer": "scripts/train_r08_transducer_v3.py",
+  "sha256": "c7bf81dd40e8a467bc3e1746639858bd735be85e576cb782b2e3100538a0774d",
+  "size_bytes": 15667328,
+  "status": "active",
+  "note": "T*-style OOF predictions (pred_1, pred_2) for fold 0 sorted by task_id, row_idx 8..12."
+}

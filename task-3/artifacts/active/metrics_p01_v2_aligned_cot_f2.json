@@ -1,0 +1,15 @@
+{
+  "run_id": "p01_v2_aligned_cot_f2",
+  "cfg": {
+    "d_model": 512,
+    "n_heads": 8,
+    "n_layers": 12,
+    "d_ff": 1408,
+    "dropout": 0.05
+  },
+  "params": 38707200,
+  "best_step": 17653,
+  "total_opt_steps": 17653,
+  "fast_val_acc2": 0.6171428571428571,
+  "elapsed_sec": 6042.98
+}

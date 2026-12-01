@@ -1,0 +1,17 @@
+{
+  "run_id": "p01_v2_aligned_cot_f0",
+  "kind": "oof",
+  "shape": [
+    2000,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 2000,
+  "fold": 0,
+  "seed": 42,
+  "producer": "kaggle_kernels/p01_v2_aligned_cot_f0/run_p01_v2_f0.py (bayudiatmika/ark3-p01-v2-aligned-cot-f0)",
+  "sha256": "ef30a590522f0f92b7eb89d08eccc31bcdcbfc79a631fea233bc8037b1e39295",
+  "size_bytes": 1024128,
+  "status": "active",
+  "note": "Fold-0 pilot 2k OOF (Acc@1=0.60750, Acc@2=0.73250)"
+}

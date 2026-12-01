@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/oof_r01_20261130_transducer_baseline_f4.npy",
+  "run_id": "r01_20261130_transducer_baseline",
+  "shape": [
+    30600,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 30600,
+  "fold": 4,
+  "seed": 42,
+  "producer": "scripts/train_baseline.py --run r01_20261130_transducer_baseline",
+  "sha256": "f449194bf98fcfe327a0c7bbc4297d2da09a750ff6560e1db51a503753962399",
+  "size_bytes": 15667328,
+  "status": "active",
+  "note": "T*-style OOF predictions (pred_1, pred_2) for fold 4 sorted by task_id, row_idx 8..12."
+}
