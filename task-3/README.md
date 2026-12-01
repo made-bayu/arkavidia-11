@@ -1,8 +1,8 @@
 # Arkavidia 11 / Datavidia Task 3 (`task-3-datavidia-11-0`)
 
 Few-shot stateful cipher machine translation (**Accuracy@2** on query last word).  
-**New CV-Best Submission**: [`submissions/sub_14_r12_20261201_multifold_reranker_v5.csv`](submissions/sub_14_r12_20261201_multifold_reranker_v5.csv) — **2-Fold CV `0.73951` (`Fold 0: 0.74637`, `Fold 1: 0.73265`)**, verified ready for upload (`+0.00199` over `sub_13` on Fold 0).  
-**Latest Verified Public LB**: [`submissions/sub_13_r11_20261201_lgbm_reranker_v4.csv`](submissions/sub_13_r11_20261201_lgbm_reranker_v4.csv) — **Public LB = `0.79148`** (**Rank `#25 / 122`**, `+0.32624` over previous `0.46524`).
+**Latest Best Submission**: [`submissions/sub_14_r12_20261201_multifold_reranker_v5.csv`](submissions/sub_14_r12_20261201_multifold_reranker_v5.csv) — **Public LB = `0.79290`** (`ref 59206218`, Rank `#28 / 129`, **2-Fold CV `0.73951`**: `Fold 0 = 0.74637`, `Fold 1 = 0.73265`).  
+**Prior LB**: [`submissions/sub_13_r11_20261201_lgbm_reranker_v4.csv`](submissions/sub_13_r11_20261201_lgbm_reranker_v4.csv) (`0.79148`), [`sub_11`](submissions/sub_11_r10_20261130_lgbm_reranker_v3.csv) (`0.46524`), [`sub_01`](submissions/sub_01_r01_20261130_transducer_baseline.csv) (`0.30141`).
 
 - **100% Rule-Compliant**: **Zero LLMs**, **zero external data**. Combines a 5-fold from-scratch `38.71M`-param word-aligned CoT character Transformer (`p01_v2_aligned_cot`) with deterministic symbolic transducers (`r01, r02, r05, r08`) and a 100-feature LightGBM Binary+LambdaRank reranker (`r11`).
 

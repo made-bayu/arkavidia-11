@@ -14,4 +14,4 @@
 | sub_11 | `submissions/sub_11_r10_20261130_lgbm_reranker_v3.csv` | `r10_20261130_lgbm_reranker_v3` | `0.40183` (Nested Fold 0 CV) | `0.46524` | 2026-11-30 | submitted_public_30pct |
 | sub_12 | `submissions/sub_12_p01_v2_aligned_cot_5fold.csv` | `p01_v2_aligned_cot_5fold` | `0.73298 ± 0.00660` (`f0+f1` full `T*`) | pending | 2026-12-01 | verified_ready_for_upload |
 | sub_13 | `submissions/sub_13_r11_20261201_lgbm_reranker_v4.csv` | `r11_20261201_lgbm_reranker_v4` | `0.74438` (Nested Fold 0 CV) | **`0.79148`** (Rank #25 / 122) | 2026-12-01 | submitted_public_30pct |
-| sub_14 | `submissions/sub_14_r12_20261201_multifold_reranker_v5.csv` | `r12_20261201_multifold_reranker_v5` | `0.73951` (2-Fold `f0+f1` `0.74637 / 0.73265`) | pending | 2026-12-01 | verified_ready_for_upload |
+| sub_14 | `submissions/sub_14_r12_20261201_multifold_reranker_v5.csv` | `r12_20261201_multifold_reranker_v5` | `0.73951` (2-Fold `f0+f1` `0.74637 / 0.73265`) | **`0.79290`** (Rank #28 / 129) | 2026-12-01 | submitted_public_30pct |
