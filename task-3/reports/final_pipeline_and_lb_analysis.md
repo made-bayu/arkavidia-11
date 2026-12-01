@@ -7,7 +7,7 @@
 **Date**: 2026-12-01  
 
 > **Strict Rule Compliance Confirmation**  
-> **Zero LLMs** and **zero external data** were used anywhere in this repository. All neural checkpoints (`p01_v2_aligned_cot`, `38.71M` params, 44-token character + coordinate vocabulary) were trained **100% from scratch solely on competition `train.csv`**, combined with deterministic symbolic transducers (`r01, r02, r05, r08`) and a 100-feature LightGBM reranker (`r11`). No Kaggle API keys, tokens, or >100 MB weights are committed to GitHub.
+> **Zero LLMs**, **zero external data**, and **zero test-time training (TTT)** were used in any submission (`sub_01..sub_14`). All neural checkpoints (`p01_v2_aligned_cot`, `38.71M` params, 44-token character + coordinate vocabulary) were trained **100% from scratch solely on competition `train.csv`** and evaluated strictly with **frozen weights (`torch.no_grad()`)** via pure in-context conditioning, combined with deterministic symbolic transducers (`r01, r02, r05, r08`) and offline-trained meta-rerankers (`r11, r12`). No Kaggle API keys, tokens, or >100 MB weights are committed to GitHub.
 
 ---
 
@@ -162,7 +162,7 @@ Inspecting `r11` Fold 0's **`7,822` remaining misses** (`25.56%` of `30,600` que
 **Highest-ROI Next Steps (if iterating further before competition close)**:
 1. **Confidence-Weighted 5-Fold Fusion + Full-Data / Multi-Fold `r11` Meta Training**: Currently `r11` is fit on Fold 0 only (`24.5k` tasks inside nested CV) and fuses `f0..f4` unweighted; training `r11` across `f0 + f1` OOF (`61.2k` queries) and down-weighting lower-step `f2` (`1.0, 1.0, 0.7, 1.0, 1.0`) is an immediate zero-GPU improvement.
 2. **Extended Training & Cosine-Decay Tail on `p01_v2`**: Every fold improved monotonically to its cutoff step (`f0: 0.746 @ 15.8k`, `f3: 0.757 @ 17.0k`, `f2: 0.617 @ 17.7k` still falling at `loss ~0.35`). Pushing checkpoints to `27k` steps or training a `50M+` `d_model=640` sibling model targets remaining state tracking (`wc >= 2`).
-3. **Rule-Aware Single-Char Verifier / Test-Time Support Calibration (`TTT`)**: Because **`38.93%` of misses are Hamming=1**, fast support-consistency re-scoring over expanded width-8/width-12 `p01_v2` beams (or `Hamming=1` vowel/consonant neighbor probes checked against task supports & `p01_v2` prefix log-probs) directly unlocks the `+9.95 pp` `Hamming=1` pool.
+3. **Rule-Aware Single-Char Support Verifier (Zero-TTT / Frozen Weights)**: Because **`38.93%` of misses are Hamming=1** and competition rules prohibit test-time training, any follow-up verification stays strictly **weight-frozen** — e.g., gradient-free support-consistency re-scoring over expanded width-8/width-12 `p01_v2` beams (checking support-pair character alignments and phonotactic constraints without touching model parameters).
 
 ---
 
