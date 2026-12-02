@@ -939,6 +939,16 @@ def run_bidirectional_unit_test(model: AlignedBidirectionalEncoder, device: torc
             refine_len_beam=2,
         )
         assert len(bm_ref) == 1 and len(bm_ref[0]) >= 2, f"Mask-Predict beam output invalid: {bm_ref}"
+
+    # Verify all parameters receive non-None grads even when len_tgt == 0 (DDP safety check)
+    model.train()
+    model.zero_grad(set_to_none=True)
+    m_l, l_l = model(tok[:, :10], role[:, :10], widx[:, :10], cidx[:, :10], cum[:, :10], wl[:, :10], rc[:, :10])
+    dummy_loss = 0.0 * m_l.sum() + 0.0 * l_l[:, 0].sum()
+    dummy_loss.backward()
+    missing_grads = [n for n, p in model.named_parameters() if p.requires_grad and p.grad is None]
+    assert not missing_grads, f"Missing gradients for DDP: {missing_grads}"
+    model.zero_grad(set_to_none=True)
     print(f"Unit test PASSED: pure bidirectional + CMLM Mask-Predict | pad_diff={diff:.2e} | rev_attn_delta={bidir_delta:.2e}", flush=True)
 
 
@@ -1196,11 +1206,9 @@ def main() -> None:
 
                 b_idx = torch.arange(tok.shape[0], device=device)
                 eq_logits = len_logits[b_idx, eq_pos]
-                if (len_tgt > 0).any():
-                    len_loss = F.cross_entropy(eq_logits, len_tgt.clamp(min=0, max=MAX_OUT_SLOTS), ignore_index=0)
-                    loss = mlm_loss + 0.35 * len_loss
-                else:
-                    loss = mlm_loss
+                # Keep mlm_head and len_head in the graph every micro-batch for PyTorch DDP reducer sync
+                len_loss = F.cross_entropy(eq_logits, len_tgt.clamp(min=0, max=MAX_OUT_SLOTS), ignore_index=0) if (len_tgt > 0).any() else (0.0 * eq_logits.sum())
+                loss = mlm_loss + 0.0 * mlm_logits.sum() + 0.35 * len_loss
                 scaled = loss / args.grad_accum
 
             scaler.scale(scaled).backward()
