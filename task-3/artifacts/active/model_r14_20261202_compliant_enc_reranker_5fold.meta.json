@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/model_r14_20261202_compliant_enc_reranker_5fold.joblib",
+  "run_id": "r14_20261202_compliant_enc_reranker_5fold",
+  "shape": null,
+  "dtype": "joblib",
+  "rows": 1213614,
+  "fold": "folds_01234",
+  "seed": 42,
+  "producer": "scripts/train_compliant_reranker.py",
+  "sha256": "50f550048e353135937dbf0a8891e676a4c95004de3ae3e8fad3116a3e8ab651",
+  "size_bytes": 12103271,
+  "status": "active",
+  "note": "FAQ #18-compliant 4-family stack over Encoder-Only beams."
+}

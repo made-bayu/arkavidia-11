@@ -1,0 +1,24 @@
+Saved pure encoder 5-fold weighted CSV: C:\Coding\VS code\data science\Arkavidia task 3\submissions\sub_enc_only_5fold_wt_v2.csv
+Encoder solo OOF over folds [0, 1, 2, 3, 4] (n=153000): Acc@1=0.18485 | Acc@2=0.23161
+  nest_fold 0 done in 369.9s
+  nest_fold 1 done in 364.0s
+  nest_fold 2 done in 354.9s
+  nest_fold 3 done in 325.2s
+  nest_fold 4 done in 333.9s
+  [lgb_bin    ] all=0.26527 (Acc@1=0.22050)
+  [lgb_rnk    ] all=0.26520 (Acc@1=0.21981)
+  [xgb_bin    ] all=0.26448 (Acc@1=0.21971)
+  [cat_bin    ] all=0.26352 (Acc@1=0.21893)
+  [lgb_50     ] all=0.26592 (Acc@1=0.22106)
+  [eq_4way    ] all=0.26567 (Acc@1=0.22059)
+  [bin3_rnk   ] all=0.26567 (Acc@1=0.22044)
+  [heavy_tree ] all=0.26558 (Acc@1=0.22052)
+Fitting full-fold final models...
+Top 15 Binary importances: [('cand_out_ch_logp', 1620), ('sup_char_logp_best', 1587), ('lev_sim_sorted_in', 1521), ('cand_out_ch_logp_rel_diff', 1449), ('cand_out_bg_logp', 1372), ('lev_mbr_enc_sim', 1063), ('sup_char_logp_best_rel_diff', 1057), ('enc_raw_p', 1052), ('sup_pref1_keep', 1046), ('enc_share', 1016), ('sim_in_fwd', 990), ('sup_char_logp_id', 989), ('sup_vow_keep', 934), ('sup_mean_delta', 897), ('vow_cnt_diff', 890)]
+Compliant reranker (lgb_50) ALL-OOF CV: Acc@1=0.22106 | Acc@2=0.26592
+  [Fold 0] encoder_solo=0.19729 -> rerank=0.23621 (delta=+0.03892)
+  [Fold 1] encoder_solo=0.20993 -> rerank=0.25049 (delta=+0.04056)
+  [Fold 2] encoder_solo=0.25386 -> rerank=0.28402 (delta=+0.03016)
+  [Fold 3] encoder_solo=0.26670 -> rerank=0.29304 (delta=+0.02634)
+  [Fold 4] encoder_solo=0.23029 -> rerank=0.26585 (delta=+0.03556)
+Saved C:\Coding\VS code\data science\Arkavidia task 3\submissions\sub_17_r14_20261202_compliant_enc_reranker_5fold.csv in 2503.7s.

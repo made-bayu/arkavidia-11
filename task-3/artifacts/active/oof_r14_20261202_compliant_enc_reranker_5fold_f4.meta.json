@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/oof_r14_20261202_compliant_enc_reranker_5fold_f4.npy",
+  "run_id": "r14_20261202_compliant_enc_reranker_5fold",
+  "shape": [
+    30600,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 30600,
+  "fold": 4,
+  "seed": 42,
+  "producer": "scripts/train_compliant_reranker.py",
+  "sha256": "e1af5e48d2cf7d77d5ac95ecb0d34ac12c655bb5ff947a453706251c985d516f",
+  "size_bytes": 15667328,
+  "status": "active",
+  "note": "Compliant #18 reranker Fold-4 OOF."
+}

@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/test_r14_20261202_compliant_enc_reranker_5fold.npy",
+  "run_id": "r14_20261202_compliant_enc_reranker_5fold",
+  "shape": [
+    4700,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 4700,
+  "fold": "folds_01234",
+  "seed": 42,
+  "producer": "scripts/train_compliant_reranker.py",
+  "sha256": "f2427cf0cd2c32a5524e27bad421550b17841e69b6f4926fd8aea7d9741f418c",
+  "size_bytes": 2406528,
+  "status": "active",
+  "note": "Compliant #18 reranker test predictions."
+}
