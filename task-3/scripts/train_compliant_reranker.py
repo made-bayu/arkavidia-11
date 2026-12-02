@@ -34,6 +34,7 @@ def _build_compliant_cand_df(
     delta_probs: dict[str, tuple[dict[int, float], dict[tuple[int, int], float]]],
     align_models: dict[str, tuple],
     targets: list[str] | None = None,
+    max_beams: int = 8,
 ) -> tuple[pd.DataFrame, list[str]]:
     """Build strictly #18-compliant candidate features solely from Encoder beams and automatic EDA stats."""
     rows = []
@@ -74,7 +75,7 @@ def _build_compliant_cand_df(
             items = [("a", 0.5), ("b", 0.1)]
         items.sort(key=lambda x: -x[1])
         _, bm = _beam_stats(items[:4], enc_tta_div)
-        top_cands = items[:8]
+        top_cands = items[:max_beams]
         sum_all = max(1e-9, sum(s for _, s in top_cands))
         top1_p = max(1e-9, bm["top1_p"])
 
@@ -152,10 +153,12 @@ def main() -> None:
     parser.add_argument("--folds", nargs="+", type=int, default=[0, 1, 2, 3, 4])
     parser.add_argument("--fold-weights", nargs="+", type=float, default=[0.90, 0.90, 0.95, 1.35, 0.95])
     parser.add_argument("--enc-prefix", default="enc_only_v1")
+    parser.add_argument("--max-beams", type=int, default=8)
     parser.add_argument("--oof-tta", type=float, default=1.0)
     parser.add_argument("--test-tta", type=float, default=5.0)
     parser.add_argument("--run-id", default="r13_20261202_compliant_enc_reranker")
     parser.add_argument("--sub-name", default="sub_16_r13_20261202_compliant_enc_reranker.csv")
+    parser.add_argument("--fused-sub-name", default="")
     parser.add_argument("--fuse-only", action="store_true")
     args = parser.parse_args()
 
@@ -184,12 +187,13 @@ def main() -> None:
         p1 = items[0][0] if items else "a"
         p2 = items[1][0] if len(items) > 1 else ("b" if p1 == "a" else "a")
         fused_preds.append((p1, p2))
-        fused_test_beams.append([(w, float(s)) for w, s in items[:8]])
+        fused_test_beams.append([(w, float(s)) for w, s in items[: args.max_beams]])
 
     fused_sub = sample_sub[["row_id"]].copy()
     fused_sub["pred_1"] = [p[0] for p in fused_preds]
     fused_sub["pred_2"] = [p[1] for p in fused_preds]
-    fused_csv = SUBMISSIONS_DIR / f"sub_enc_only_{len(args.folds)}fold_wt.csv"
+    fn_fused = args.fused_sub_name or (f"sub_{args.enc_prefix}_{len(args.folds)}fold_wt.csv" if args.enc_prefix != "enc_only_v1" else f"sub_enc_only_{len(args.folds)}fold_wt.csv")
+    fused_csv = SUBMISSIONS_DIR / fn_fused
     fused_sub.to_csv(fused_csv, index=False)
     print(f"Saved pure encoder {len(args.folds)}-fold weighted CSV: {fused_csv}", flush=True)
     if args.fuse_only:
@@ -222,7 +226,7 @@ def main() -> None:
     align_models = _build_align_models(sup_df)
     cand_df, feat_names = _build_compliant_cand_df(
         q_df["task_id"].tolist(), q_df["input"].tolist(), beam_all, args.oof_tta,
-        sup_feats, delta_probs, align_models, targets=targets
+        sup_feats, delta_probs, align_models, targets=targets, max_beams=args.max_beams
     )
     kf = KFold(n_splits=5, shuffle=True, random_state=42)
     uniq_tids = np.array(sorted(q_df["task_id"].unique().tolist()))
@@ -253,7 +257,7 @@ def main() -> None:
     test_sup_df = pd.concat([test_sup_t, train[train["task_id"].isin(test_tr_tids)]], ignore_index=True)
     t_cand, _ = _build_compliant_cand_df(
         test_q["task_id"].tolist(), test_q["input"].tolist(), fused_test_beams, 1.0,
-        _build_task_support_feats(test_sup_df), _build_exact_delta_probs(test_sup_df), _build_align_models(test_sup_df), targets=None
+        _build_task_support_feats(test_sup_df), _build_exact_delta_probs(test_sup_df), _build_align_models(test_sup_df), targets=None, max_beams=args.max_beams
     )
     t_scores = _score_bundle(res, t_cand, feat_names)
     p1_t, p2_t = _extract_top2_masked(t_cand, t_scores, n_test, ban_echo=True, div_alpha=0.0)

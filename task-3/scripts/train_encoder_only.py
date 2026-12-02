@@ -127,11 +127,23 @@ def encode_masked_query_row(
     out_sent: str | None = None,
     word_weight: float = 0.7,
     last_word_weight: float = 2.0,
-) -> tuple[list[int], list[int], list[int], list[int], list[int], list[int], list[int], list[int], list[float], int, int, int]:
-    """Encode a query row with MASK_ID slots on ALL output words for bidirectional encoding."""
+    rng: random.Random | None = None,
+    cmlm_prob: float = 0.0,
+    cmlm_min_mask: float = 0.15,
+    cmlm_max_mask: float = 0.90,
+    cmlm_reveal_tail_prob: float = 0.75,
+) -> tuple[
+    list[int], list[int], list[int], list[int], list[int], list[int], list[int],
+    list[int], list[float], int, int, int, list[tuple[int, int]], bool
+]:
+    """Encode a query row for 100%-masked Pass 0 or CMLM random partial-mask bidirectional training."""
     iws = inp_sent.split(" ")[:MAX_WORDS]
     ows = out_sent.split(" ")[:MAX_WORDS] if out_sent is not None else None
     n_w = len(iws)
+
+    partial_mode = (ows is not None) and (rng is not None) and (cmlm_prob > 0.0) and (rng.random() < cmlm_prob)
+    p_mask = rng.uniform(cmlm_min_mask, cmlm_max_mask) if partial_mode else 1.0
+    reveal_tail = bool(partial_mode and rng.random() < cmlm_reveal_tail_prob)
 
     toks = [ROW_ID]
     roles = [0]
@@ -145,6 +157,7 @@ def encode_masked_query_row(
 
     eq_positions: list[int] = []
     eq_true_lens: list[int] = []
+    word_spans: list[tuple[int, int]] = []
     last_slot_start = 0
     last_eq_pos = 0
 
@@ -197,32 +210,55 @@ def encode_masked_query_row(
             wo = ""
             lo = 0
 
+        slot_start_k = len(toks)
+        word_spans.append((slot_start_k, n_slots))
         if is_last:
             last_eq_pos = eq_pos
-            last_slot_start = len(toks)
+            last_slot_start = slot_start_k
+
+        masked_chars: set[int] | None = None
+        if partial_mode and ows is not None and lo > 0:
+            if not is_last and p_mask < 0.35 and rng.random() < 0.25:
+                n_mask_c = 0
+            else:
+                n_mask_c = max(1, min(lo, int(round(p_mask * lo))))
+            masked_chars = set(rng.sample(range(lo), n_mask_c)) if n_mask_c > 0 else set()
 
         cur_w = last_word_weight if is_last else word_weight
         for j in range(n_slots):
-            toks.append(MASK_ID)
+            tok_j = MASK_ID
+            tgt_j = -100
+            lw_j = 0.0
+            if ows is not None:
+                if j < lo:
+                    ch_id = char_to_id(wo[j])
+                    if masked_chars is None or (j in masked_chars):
+                        tok_j = MASK_ID
+                        tgt_j = ch_id
+                        lw_j = cur_w
+                    else:
+                        tok_j = ch_id
+                        tgt_j = -100
+                        lw_j = 0.0
+                else:
+                    if reveal_tail:
+                        tok_j = ENDROW_ID
+                        tgt_j = -100
+                        lw_j = 0.0
+                    else:
+                        tok_j = MASK_ID
+                        tgt_j = ENDROW_ID
+                        lw_j = cur_w if j == lo else 0.15 * cur_w
+
+            toks.append(tok_j)
             roles.append(2)
             widxs.append(k)
             cidxs.append(min(j, MAX_CHAR_POS))
             cums.append(cum_c)
             wlens.append(wl)
             rcidxs.append(min(max(0, n_slots - 1 - j), MAX_REV_CHAR))
-            if ows is not None:
-                if j < len(wo) and j < n_slots - 1:
-                    tgt_tok.append(char_to_id(wo[j]))
-                    loss_w.append(cur_w)
-                elif j == lo:
-                    tgt_tok.append(ENDROW_ID)
-                    loss_w.append(cur_w)
-                else:
-                    tgt_tok.append(ENDROW_ID)
-                    loss_w.append(0.15 * cur_w)
-            else:
-                tgt_tok.append(-100)
-                loss_w.append(0.0)
+            tgt_tok.append(tgt_j)
+            loss_w.append(lw_j)
 
         cum += len(wi)
 
@@ -236,17 +272,30 @@ def encode_masked_query_row(
     tgt_tok.append(-100)
     loss_w.append(0.0)
 
-    return toks, roles, widxs, cidxs, cums, wlens, rcidxs, tgt_tok, loss_w, last_eq_pos, last_slot_start, MAX_OUT_SLOTS
+    return toks, roles, widxs, cidxs, cums, wlens, rcidxs, tgt_tok, loss_w, last_eq_pos, last_slot_start, MAX_OUT_SLOTS, word_spans, reveal_tail
 
 
 def build_episode_tensors(
     supports: list[tuple[str, str]],
     q_in: str,
     q_out: str | None = None,
-) -> tuple[list[int], ...]:
+    rng: random.Random | None = None,
+    cmlm_prob: float = 0.0,
+    cmlm_min_mask: float = 0.15,
+    cmlm_max_mask: float = 0.90,
+    cmlm_reveal_tail_prob: float = 0.75,
+) -> tuple[Any, ...]:
     sup_seqs = [encode_observed_row(si, so) for si, so in supports]
-    q_pack = encode_masked_query_row(q_in, q_out)
-    qt, qr, qw, qc, qcm, qwl, qrc, qtgt, qlw, q_eq_pos, q_slot_start, q_slots = q_pack
+    q_pack = encode_masked_query_row(
+        q_in,
+        q_out,
+        rng=rng,
+        cmlm_prob=cmlm_prob,
+        cmlm_min_mask=cmlm_min_mask,
+        cmlm_max_mask=cmlm_max_mask,
+        cmlm_reveal_tail_prob=cmlm_reveal_tail_prob,
+    )
+    qt, qr, qw, qc, qcm, qwl, qrc, qtgt, qlw, q_eq_pos, q_slot_start, q_slots, word_spans, reveal_tail = q_pack
 
     max_sup_budget = MAX_SEQ_LEN - 1 - len(qt)
     kept = []
@@ -282,7 +331,9 @@ def build_episode_tensors(
     tgt_tok.extend(qtgt)
     loss_w.extend(qlw)
 
-    len_target = max(1, min(len(q_out.split(" ")[-1]), MAX_OUT_SLOTS)) if q_out is not None else 0
+    q_word_spans = [(q_offset + s, ns) for (s, ns) in word_spans if q_offset + s + ns <= MAX_SEQ_LEN]
+    # Disable len_head loss when ENDROW_ID tail is already visible to prevent trivial length shortcutting
+    len_target = 0 if (q_out is None or reveal_tail) else max(1, min(len(q_out.split(" ")[-1]), MAX_OUT_SLOTS))
     return (
         toks[:MAX_SEQ_LEN],
         roles[:MAX_SEQ_LEN],
@@ -296,6 +347,7 @@ def build_episode_tensors(
         q_offset + q_eq_pos,
         q_offset + q_slot_start,
         len_target,
+        q_word_spans,
     )
 
 
@@ -306,12 +358,20 @@ class EncoderOnlyDataset(IterableDataset):
         task_groups: dict[str, list[tuple[int, str, str]]],
         samples_needed: int,
         seed: int = 42,
+        cmlm_prob: float = 0.0,
+        cmlm_min_mask: float = 0.15,
+        cmlm_max_mask: float = 0.90,
+        cmlm_reveal_tail_prob: float = 0.75,
     ) -> None:
         super().__init__()
         self.task_ids = task_ids
         self.task_groups = task_groups
         self.samples_needed = samples_needed
         self.seed = seed
+        self.cmlm_prob = cmlm_prob
+        self.cmlm_min_mask = cmlm_min_mask
+        self.cmlm_max_mask = cmlm_max_mask
+        self.cmlm_reveal_tail_prob = cmlm_reveal_tail_prob
 
     def __iter__(self):
         info = torch.utils.data.get_worker_info()
@@ -349,7 +409,16 @@ class EncoderOnlyDataset(IterableDataset):
                     q_out = " ".join(ows[:cut])
 
             supports = [(rows[si][1], rows[si][2]) for si in sup_idx]
-            yield build_episode_tensors(supports, q_in, q_out)
+            yield build_episode_tensors(
+                supports,
+                q_in,
+                q_out,
+                rng=rng,
+                cmlm_prob=self.cmlm_prob,
+                cmlm_min_mask=self.cmlm_min_mask,
+                cmlm_max_mask=self.cmlm_max_mask,
+                cmlm_reveal_tail_prob=self.cmlm_reveal_tail_prob,
+            )
 
 
 def collate_encoder_batch(batch):
@@ -570,6 +639,9 @@ def predict_batch_encoder_beams(
     device: torch.device,
     amp_dtype: torch.dtype | None,
     beam_size: int = 6,
+    refine_steps: int = 1,
+    refine_len_beam: int = 2,
+    refine_blend: float = 0.75,
 ) -> list[list[tuple[str, float]]]:
     use_amp = amp_dtype is not None
     B = len(episodes)
@@ -600,23 +672,135 @@ def predict_batch_encoder_beams(
     mlm_lp = F.log_softmax(mlm_logits.float(), dim=-1).cpu().numpy()
     len_lp = F.log_softmax(len_logits.float()[:, :, 1:], dim=-1).cpu().numpy()  # idx 0 -> len 1
 
-    results: list[list[tuple[str, float]]] = []
+    per_item_lens: list[list[tuple[float, int, float]]] = []
     for i, p in enumerate(packs):
         eq_pos = p[9]
         slot_start = p[10]
         slot_lp = mlm_lp[i, slot_start : slot_start + MAX_OUT_SLOTS]
         l_lp = len_lp[i, eq_pos]
 
-        # Score candidate lengths using both length head and ENDROW slot probability
         len_scores = []
         for L in range(1, MAX_OUT_SLOTS):
             end_lp = float(slot_lp[L, ENDROW_ID])
             len_scores.append((0.65 * float(l_lp[L - 1]) + 0.65 * end_lp, L, end_lp))
         len_scores.sort(key=lambda x: -x[0])
+        per_item_lens.append(len_scores)
+
+    refined_maps: list[dict[int, np.ndarray]] = [{} for _ in range(B)]
+    if refine_steps >= 2:
+        hyps: list[dict[str, Any]] = []
+        for i, p in enumerate(packs):
+            slot_start = p[10]
+            word_spans = p[12]
+            prev_spans = word_spans[:-1] if len(word_spans) > 1 else []
+            len_scores = per_item_lens[i]
+
+            base_prev = []
+            for ps, ns in prev_spans:
+                plp = mlm_lp[i, ps : ps + ns].copy()
+                arg_t = np.argmax(plp, axis=-1)
+                end_hits = [j for j in range(1, ns) if int(arg_t[j]) == ENDROW_ID]
+                lp_est = end_hits[0] if end_hits else max(1, min(ns - 1, int((arg_t >= CHAR_BASE).sum())))
+                base_prev.append((ps, ns, lp_est, plp))
+
+            chosen_ls = [len_scores[0][1]]
+            for kl in range(1, min(refine_len_beam, len(len_scores))):
+                if (len_scores[0][0] - len_scores[kl][0]) <= 3.5:
+                    chosen_ls.append(len_scores[kl][1])
+
+            for L in chosen_ls:
+                hyps.append({
+                    "parent_i": i,
+                    "L": L,
+                    "last_start": slot_start,
+                    "last_lp": mlm_lp[i, slot_start : slot_start + L].copy(),
+                    "prev_states": [[ps, ns, lp_est, plp.copy()] for ps, ns, lp_est, plp in base_prev],
+                })
+
+        if hyps:
+            p_idx_t = torch.tensor([h["parent_i"] for h in hyps], dtype=torch.long, device=device)
+            tok_base = tok[p_idx_t].cpu().numpy()
+            role_r = role[p_idx_t]
+            widx_r = widx[p_idx_t]
+            cidx_r = cidx[p_idx_t]
+            cum_r = cum[p_idx_t]
+            wl_r = wl[p_idx_t]
+            rc_r = rc[p_idx_t]
+
+            for step_r in range(1, refine_steps):
+                mask_frac = 1.0 - float(step_r) / float(refine_steps)
+                tok_np = tok_base.copy()
+                hyp_masks: list[tuple[list[int], list[tuple[int, np.ndarray, list[int]]]]] = []
+
+                for hi, h in enumerate(hyps):
+                    prev_rec: list[tuple[int, np.ndarray, list[int]]] = []
+                    for st_prev in h["prev_states"]:
+                        ps, ns, lp_est, plp = st_prev
+                        tok_np[hi, ps + lp_est : ps + ns] = ENDROW_ID
+                        char_scores = plp[:lp_est, CHAR_BASE:VOCAB_SIZE]
+                        best_c = np.argmax(char_scores, axis=-1) + CHAR_BASE
+                        conf_c = np.max(char_scores, axis=-1)
+                        n_keep_p = min(lp_est, max(0, int(round((1.0 - mask_frac) * lp_est))))
+                        keep_order = np.argsort(-conf_c)
+                        kept_p = set(int(j) for j in keep_order[:n_keep_p])
+                        masked_p: list[int] = []
+                        for j in range(lp_est):
+                            if j in kept_p:
+                                tok_np[hi, ps + j] = int(best_c[j])
+                            else:
+                                tok_np[hi, ps + j] = MASK_ID
+                                masked_p.append(j)
+                        prev_rec.append((ps, plp, masked_p))
+
+                    L = h["L"]
+                    ls = h["last_start"]
+                    tok_np[hi, ls + L : ls + MAX_OUT_SLOTS] = ENDROW_ID
+                    c_scores = h["last_lp"][:L, CHAR_BASE:VOCAB_SIZE]
+                    best_c = np.argmax(c_scores, axis=-1) + CHAR_BASE
+                    conf_c = np.max(c_scores, axis=-1)
+                    n_keep = min(L - 1, max(0, int(round((1.0 - mask_frac) * L))))
+                    keep_order = np.argsort(-conf_c)
+                    kept_l = set(int(j) for j in keep_order[:n_keep])
+                    masked_l: list[int] = []
+                    for j in range(L):
+                        if j in kept_l:
+                            tok_np[hi, ls + j] = int(best_c[j])
+                        else:
+                            tok_np[hi, ls + j] = MASK_ID
+                            masked_l.append(j)
+                    hyp_masks.append((masked_l, prev_rec))
+
+                tok_r = torch.from_numpy(tok_np).to(device)
+                with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=use_amp):
+                    mlm_ref, _ = model(tok_r, role_r, widx_r, cidx_r, cum_r, wl_r, rc_r)
+                ref_lp = F.log_softmax(mlm_ref.float(), dim=-1).cpu().numpy()
+
+                for hi, (h, (masked_l, prev_rec)) in enumerate(zip(hyps, hyp_masks)):
+                    ls = h["last_start"]
+                    for j in masked_l:
+                        h["last_lp"][j] = ref_lp[hi, ls + j]
+                    for ps, plp, masked_p in prev_rec:
+                        for j in masked_p:
+                            plp[j] = ref_lp[hi, ps + j]
+
+            for h in hyps:
+                i = h["parent_i"]
+                L = h["L"]
+                ls = h["last_start"]
+                pass0_sub = mlm_lp[i, ls : ls + L]
+                refined_maps[i][L] = (1.0 - refine_blend) * pass0_sub + refine_blend * h["last_lp"]
+
+    results: list[list[tuple[str, float]]] = []
+    for i, p in enumerate(packs):
+        slot_start = p[10]
+        slot_lp = mlm_lp[i, slot_start : slot_start + MAX_OUT_SLOTS]
+        len_scores = per_item_lens[i]
+        rmap = refined_maps[i]
 
         pool: dict[str, float] = {}
         for l_sc, L, _ in len_scores[:6]:
-            for w_sc, w in _exact_topk_for_length(slot_lp, L, top_k=beam_size):
+            slp = rmap.get(L, slot_lp)
+            for w_sc, w in _exact_topk_for_length(slp, L, top_k=beam_size):
                 tot = l_sc + w_sc
                 if w not in pool or tot > pool[w]:
                     pool[w] = tot
@@ -628,7 +812,6 @@ def predict_batch_encoder_beams(
         # Convert log-probs into normalized probability masses
         max_sc = items[0][1]
         exps = [(w, math.exp(max(-40.0, sc - max_sc))) for w, sc in items]
-        tot_p = sum(math.exp(max(-40.0, sc)) for _, sc in items)
         # Keep true probability estimate capped in (0, 1]
         norm_items = [(w, min(1.0, math.exp(max(-40.0, sc)))) for w, sc in items]
         if norm_items[0][1] < 1e-4:
@@ -647,6 +830,9 @@ def predict_episodes_tta(
     batch_size: int = 32,
     beam_size: int = 6,
     tta: int = 5,
+    refine_steps: int = 1,
+    refine_len_beam: int = 2,
+    refine_blend: float = 0.75,
 ) -> tuple[list[tuple[str, str]], list[list[tuple[str, float]]]]:
     model.eval()
     n = len(episodes)
@@ -667,7 +853,16 @@ def predict_episodes_tta(
         for start in range(0, n, batch_size):
             chunk_idx = order[start : start + batch_size]
             chunk_eps = [tta_eps[j] for j in chunk_idx]
-            beams = predict_batch_encoder_beams(model, chunk_eps, device=device, amp_dtype=amp_dtype, beam_size=beam_size)
+            beams = predict_batch_encoder_beams(
+                model,
+                chunk_eps,
+                device=device,
+                amp_dtype=amp_dtype,
+                beam_size=beam_size,
+                refine_steps=refine_steps,
+                refine_len_beam=refine_len_beam,
+                refine_blend=refine_blend,
+            )
             for j, bm in zip(chunk_idx, beams):
                 d = agg_scores[j]
                 for w, p in bm:
@@ -721,7 +916,30 @@ def run_bidirectional_unit_test(model: AlignedBidirectionalEncoder, device: torc
         out_mut, _ = model(tok2, role[:, :10], widx[:, :10], cidx[:, :10], cum[:, :10], wl[:, :10], rc[:, :10])
         bidir_delta = float((out_trim[:, 0] - out_mut[:, 0]).abs().max().item())
         assert bidir_delta > 1e-6, "Attention appears causal instead of bidirectional!"
-    print(f"Unit test PASSED: pure bidirectional encoder | pad_diff={diff:.2e} | rev_attn_delta={bidir_delta:.2e}", flush=True)
+
+        # Verify CMLM partial masking & multi-pass Mask-Predict inference cleanly
+        test_rng = random.Random(7)
+        pack_cmlm = build_episode_tensors(
+            [("kata satu", "taka tasu"), ("baju biru", "juba urib")],
+            "matahari terbit",
+            "irahatam tibret",
+            rng=test_rng,
+            cmlm_prob=1.0,
+            cmlm_reveal_tail_prob=1.0,
+        )
+        assert pack_cmlm[11] == 0, "Tail-revealed CMLM episode must disable len_target to prevent leakage!"
+        assert MASK_ID in pack_cmlm[0] and ENDROW_ID in pack_cmlm[0], "CMLM episode must include masked & unmasked tokens!"
+        bm_ref = predict_batch_encoder_beams(
+            model,
+            [([("kata satu", "taka tasu")], "matahari terbit")],
+            device=device,
+            amp_dtype=None,
+            beam_size=6,
+            refine_steps=3,
+            refine_len_beam=2,
+        )
+        assert len(bm_ref) == 1 and len(bm_ref[0]) >= 2, f"Mask-Predict beam output invalid: {bm_ref}"
+    print(f"Unit test PASSED: pure bidirectional + CMLM Mask-Predict | pad_diff={diff:.2e} | rev_attn_delta={bidir_delta:.2e}", flush=True)
 
 
 def locate_files(smoke: bool, fold: int, data_dir_arg: str = "", out_dir_arg: str = "") -> dict[str, Path]:
@@ -795,7 +1013,15 @@ def main() -> None:
     parser.add_argument("--predict-test", action="store_true")
     parser.add_argument("--test-tta", type=int, default=5)
     parser.add_argument("--beam-size", type=int, default=6)
+    parser.add_argument("--cmlm-prob", type=float, default=0.0, help="Fraction of training episodes using uniform partial CMLM masking")
+    parser.add_argument("--cmlm-min-mask", type=float, default=0.15)
+    parser.add_argument("--cmlm-max-mask", type=float, default=0.90)
+    parser.add_argument("--cmlm-reveal-tail-prob", type=float, default=0.75)
+    parser.add_argument("--refine-steps", type=int, default=1, help="Iterative Mask-Predict passes at inference (>=2 enables unmasking)")
+    parser.add_argument("--refine-len-beam", type=int, default=2, help="Top length hypotheses refined in parallel per query")
+    parser.add_argument("--refine-blend", type=float, default=0.75, help="Weight on refined Mask-Predict slot log-probs vs Pass 0")
     parser.add_argument("--resume-ckpt", type=str, default="")
+    parser.add_argument("--warmstart-ckpt", type=str, default="", help="Load model weights only and reset step/optimizer for CMLM training")
     parser.add_argument("--auto-resume", action="store_true")
     parser.add_argument("--data-dir", type=str, default="")
     parser.add_argument("--out-dir", type=str, default="")
@@ -926,6 +1152,11 @@ def main() -> None:
         best_step = int(ck.get("best_step", start_step))
         if is_main:
             print(f"Resumed from {args.resume_ckpt} at step={start_step}, best_acc2={best_acc2:.5f}", flush=True)
+    elif args.warmstart_ckpt and Path(args.warmstart_ckpt).exists():
+        ck = torch.load(args.warmstart_ckpt, map_location=device, weights_only=False)
+        raw_model.load_state_dict(ck["model"])
+        if is_main:
+            print(f"Warm-started model weights from {args.warmstart_ckpt} (step reset 0 -> CMLM schedule)", flush=True)
 
     train_model: nn.Module = DDP(raw_model, device_ids=[local_rank]) if is_ddp else raw_model
     t_global = time.time()
@@ -934,7 +1165,16 @@ def main() -> None:
     if not args.eval_only:
         samples_per_step = args.batch_size * args.grad_accum
         rem_steps = max(1, args.max_steps - start_step)
-        ds = EncoderOnlyDataset(train_tids, task_groups, samples_needed=rem_steps * samples_per_step + 100, seed=seed)
+        ds = EncoderOnlyDataset(
+            train_tids,
+            task_groups,
+            samples_needed=rem_steps * samples_per_step + 100,
+            seed=seed,
+            cmlm_prob=args.cmlm_prob,
+            cmlm_min_mask=args.cmlm_min_mask,
+            cmlm_max_mask=args.cmlm_max_mask,
+            cmlm_reveal_tail_prob=args.cmlm_reveal_tail_prob,
+        )
         dl = DataLoader(ds, batch_size=args.batch_size, collate_fn=collate_encoder_batch, num_workers=0 if args.smoke else 2)
 
         t_train_start = time.time()
@@ -956,8 +1196,11 @@ def main() -> None:
 
                 b_idx = torch.arange(tok.shape[0], device=device)
                 eq_logits = len_logits[b_idx, eq_pos]
-                len_loss = F.cross_entropy(eq_logits, len_tgt.clamp(min=1, max=MAX_OUT_SLOTS))
-                loss = mlm_loss + 0.35 * len_loss
+                if (len_tgt > 0).any():
+                    len_loss = F.cross_entropy(eq_logits, len_tgt.clamp(min=0, max=MAX_OUT_SLOTS), ignore_index=0)
+                    loss = mlm_loss + 0.35 * len_loss
+                else:
+                    loss = mlm_loss
                 scaled = loss / args.grad_accum
 
             scaler.scale(scaled).backward()
@@ -994,7 +1237,8 @@ def main() -> None:
                         t_e = time.time()
                         preds_fast, _ = predict_episodes_tta(
                             raw_model, val_episodes_2k[:fast_n], device=device, amp_dtype=amp_dtype,
-                            batch_size=args.eval_batch_size, beam_size=4, tta=1
+                            batch_size=args.eval_batch_size, beam_size=4, tta=1,
+                            refine_steps=args.refine_steps, refine_len_beam=args.refine_len_beam, refine_blend=args.refine_blend,
                         )
                         mf = score_preds(val_targets_2k[:fast_n], preds_fast)
                         print(
@@ -1062,7 +1306,8 @@ def main() -> None:
         t_eval = time.time()
         preds_2k, _ = predict_episodes_tta(
             raw_model, val_episodes_2k, device=device, amp_dtype=amp_dtype,
-            batch_size=8 if args.smoke else args.eval_batch_size, beam_size=args.beam_size, tta=1
+            batch_size=8 if args.smoke else args.eval_batch_size, beam_size=args.beam_size, tta=1,
+            refine_steps=args.refine_steps, refine_len_beam=args.refine_len_beam, refine_blend=args.refine_blend,
         )
         m_2k = score_preds(val_targets_2k, preds_2k)
         print(f"\n[FINAL PILOT n={m_2k['n']}] ({time.time()-t_eval:.1f}s) Acc@1={m_2k['acc_at_1']:.5f} Acc@2={m_2k['acc_at_2']:.5f}", flush=True)
@@ -1081,7 +1326,8 @@ def main() -> None:
         te_eps = [(sup_by_task[r.task_id], r.input) for r in q_df.itertuples(index=False)]
         preds_te, beams_te = predict_episodes_tta(
             raw_model, te_eps, device=device, amp_dtype=amp_dtype,
-            batch_size=args.eval_batch_size, beam_size=args.beam_size, tta=args.test_tta
+            batch_size=args.eval_batch_size, beam_size=args.beam_size, tta=args.test_tta,
+            refine_steps=args.refine_steps, refine_len_beam=args.refine_len_beam, refine_blend=args.refine_blend,
         )
         np.save(out_dir / f"test_{args.run_id}_f{args.fold}.npy", np.array(preds_te, dtype="<U64"))
         (out_dir / f"test_{args.run_id}_f{args.fold}_beams.json").write_text(json.dumps(beams_te), encoding="utf-8")
@@ -1099,7 +1345,8 @@ def main() -> None:
                 all_tg.append(r[2].split(" ")[-1])
         preds_full, beams_full = predict_episodes_tta(
             raw_model, all_ep, device=device, amp_dtype=amp_dtype,
-            batch_size=args.eval_batch_size, beam_size=args.beam_size, tta=args.eval_tta
+            batch_size=args.eval_batch_size, beam_size=args.beam_size, tta=args.eval_tta,
+            refine_steps=args.refine_steps, refine_len_beam=args.refine_len_beam, refine_blend=args.refine_blend,
         )
         m_full = score_preds(all_tg, preds_full)
         np.save(out_dir / f"oof_{args.run_id}_f{args.fold}.npy", np.array(preds_full, dtype="<U64"))
