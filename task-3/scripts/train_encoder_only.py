@@ -724,17 +724,26 @@ def run_bidirectional_unit_test(model: AlignedBidirectionalEncoder, device: torc
     print(f"Unit test PASSED: pure bidirectional encoder | pad_diff={diff:.2e} | rev_attn_delta={bidir_delta:.2e}", flush=True)
 
 
-def locate_files(smoke: bool, fold: int) -> dict[str, Path]:
+def locate_files(smoke: bool, fold: int, data_dir_arg: str = "", out_dir_arg: str = "") -> dict[str, Path]:
+    if data_dir_arg:
+        dd = Path(data_dir_arg)
+        tr = dd / "train.csv"
+        te = dd / "test.csv"
+        fl = dd / "folds_task_strat5_seed42.csv"
+        assert tr.exists() and fl.exists(), f"Missing train.csv or folds_task_strat5_seed42.csv in {dd}"
+        od = Path(out_dir_arg) if out_dir_arg else Path(f"/content/out_enc_f{fold}")
+        return {"train": tr, "test": te, "folds": fl, "out_dir": od}
     local_proj = Path(__file__).resolve().parent.parent
     local_tr = local_proj / "task-3-datavidia-11-0" / "train.csv"
     local_te = local_proj / "task-3-datavidia-11-0" / "test.csv"
     local_fl = local_proj / "artifacts" / "evidence" / "folds_task_strat5_seed42.csv"
     if local_tr.exists() and local_fl.exists():
+        od = Path(out_dir_arg) if out_dir_arg else (local_proj / "artifacts" / "scratch" / (f"enc_smoke_f{fold}" if smoke else f"enc_local_f{fold}"))
         return {
             "train": local_tr,
             "test": local_te,
             "folds": local_fl,
-            "out_dir": local_proj / "artifacts" / "scratch" / (f"enc_smoke_f{fold}" if smoke else f"enc_local_f{fold}"),
+            "out_dir": od,
         }
     if Path("/kaggle/input").exists() and any(Path("/kaggle/input").rglob("train.csv")):
         found: dict[str, Path] = {}
@@ -746,7 +755,7 @@ def locate_files(smoke: bool, fold: int) -> dict[str, Path]:
             elif p.name == "folds_task_strat5_seed42.csv":
                 found["folds"] = p
         assert "train" in found and "folds" in found, f"Missing Kaggle inputs: {found}"
-        found["out_dir"] = Path("/kaggle/working")
+        found["out_dir"] = Path(out_dir_arg) if out_dir_arg else Path("/kaggle/working")
         return found
     zip_path = Path("/content/ark3_data.zip")
     data_dir = Path("/content/data")
@@ -758,7 +767,8 @@ def locate_files(smoke: bool, fold: int) -> dict[str, Path]:
         tr = base / "train.csv"
         fl = base / "folds_task_strat5_seed42.csv"
         if tr.exists() and fl.exists():
-            return {"train": tr, "test": base / "test.csv", "folds": fl, "out_dir": Path(f"/content/out_enc_f{fold}")}
+            od = Path(out_dir_arg) if out_dir_arg else Path(f"/content/out_enc_f{fold}")
+            return {"train": tr, "test": base / "test.csv", "folds": fl, "out_dir": od}
     raise FileNotFoundError("Could not locate train.csv and folds_task_strat5_seed42.csv")
 
 
@@ -786,6 +796,9 @@ def main() -> None:
     parser.add_argument("--test-tta", type=int, default=5)
     parser.add_argument("--beam-size", type=int, default=6)
     parser.add_argument("--resume-ckpt", type=str, default="")
+    parser.add_argument("--auto-resume", action="store_true")
+    parser.add_argument("--data-dir", type=str, default="")
+    parser.add_argument("--out-dir", type=str, default="")
     parser.add_argument("--amp", type=str, default="auto", choices=["auto", "fp16", "bf16", "none"])
     args = parser.parse_args()
 
@@ -819,7 +832,7 @@ def main() -> None:
     np.random.seed(seed)
     torch.manual_seed(seed)
 
-    paths = locate_files(args.smoke, args.fold)
+    paths = locate_files(args.smoke, args.fold, data_dir_arg=args.data_dir, out_dir_arg=args.out_dir)
     out_dir = paths["out_dir"]
     if is_main:
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -891,23 +904,30 @@ def main() -> None:
 
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
 
+    best_ckpt = out_dir / f"model_{args.run_id}_f{args.fold}.pt"
+    latest_ckpt = out_dir / f"latest_{args.run_id}_f{args.fold}.pt"
+
+    if args.auto_resume and not args.resume_ckpt:
+        if latest_ckpt.exists():
+            args.resume_ckpt = str(latest_ckpt)
+        elif best_ckpt.exists():
+            args.resume_ckpt = str(best_ckpt)
+
     if args.resume_ckpt and Path(args.resume_ckpt).exists():
         ck = torch.load(args.resume_ckpt, map_location=device, weights_only=False)
         raw_model.load_state_dict(ck["model"])
+        start_step = int(ck.get("step", 0))
         if not args.eval_only and "optimizer" in ck:
             optimizer.load_state_dict(ck["optimizer"])
             for g in optimizer.param_groups:
-                g["lr"] = args.lr * lr_lambda(int(ck.get("step", 0)))
-        start_step = int(ck.get("step", 0))
+                g["lr"] = args.lr * lr_lambda(start_step)
+        scheduler.last_epoch = start_step
         best_acc2 = float(ck.get("best_acc2", ck.get("fast_acc2", -1.0)))
         best_step = int(ck.get("best_step", start_step))
         if is_main:
             print(f"Resumed from {args.resume_ckpt} at step={start_step}, best_acc2={best_acc2:.5f}", flush=True)
 
     train_model: nn.Module = DDP(raw_model, device_ids=[local_rank]) if is_ddp else raw_model
-
-    best_ckpt = out_dir / f"model_{args.run_id}_f{args.fold}.pt"
-    latest_ckpt = out_dir / f"latest_{args.run_id}_f{args.fold}.pt"
     t_global = time.time()
     opt_step = start_step
 

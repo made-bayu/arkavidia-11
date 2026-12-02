@@ -1,0 +1,14 @@
+{
+  "run_id": "enc_only_v1_f0",
+  "kind": "model",
+  "shape": "ckpt(8L,25.87M)",
+  "dtype": "fp16/fp32",
+  "rows": 24480,
+  "fold": 0,
+  "seed": 42,
+  "producer": "kaggle_kernels/enc_only_eval_boost/run_enc_eval_boost.py (bayudiatmika/ark3-enc-eval-boost)",
+  "sha256": "614d3be5646b0b61e2d3726d3df7718910e4a3c0af22dfa21aae7c54c2a31de9",
+  "size_bytes": 310536293,
+  "status": "active",
+  "note": "Fold-0 pure Bidirectional Encoder-Only checkpoint"
+}

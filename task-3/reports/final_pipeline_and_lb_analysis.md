@@ -181,3 +181,22 @@ Executed all zero-GPU CPU strategies cleanly in [`scripts/train_reranker_v4_mult
     - **Stage B (`30,600` Fold-0 queries, all 6 priors `r01..r08 + p01_v2`, `123` feats) + Stage A/B Blend (`w_all6=0.75`)**: **`Fold 0 = 0.74637`** (`Acc@1=0.61876`, `+0.00199` / **`+61` net queries** over `r11`, `+0.00679` / **`+208` net** over `p01_v2`; `wc==1: 0.82262`, `wc>=2: 0.72606`), **`Fold 1 = 0.73265`** (`Acc@1=0.60484`), **2-Fold Mean = `0.73951`** (`+0.00654` over `p01_v2` solo `0.73297`).
   - **Non-Uniform 5-Fold Test Fusion**: Weighted `f0..f4` beams `[1.05, 1.0, 0.70, 1.05, 0.90]` down-weighting lower-step `f2` (`0.61714` fast val) -> verified [`submissions/sub_14_r12_20261201_multifold_reranker_v5.csv`](../submissions/sub_14_r12_20261201_multifold_reranker_v5.csv) (`4,700 × 3`, `raw_last_word=0.0000`, `ALL CHECKS PASSED`; `306` `pred_1` updates vs `sub_13`, `93.05%` top-2 overlap).
   - **Public LB Confirmation**: Submitted `sub_14` (`ref 59206218`) -> **`0.79290`** (`+0.00142` over `sub_13`'s `0.79148`, Rank `#28 / 129`), confirming the Fold-0 CV (`+0.00199`) and Fold-1 CV (`+0.00628`) gains transferred cleanly to unseen test data.
+
+---
+
+## 7. Day-2 FAQ #1–#20 Compliance Pivot (`enc_only_v1` + `r13`)
+
+Following Day-2 organizer clarifications, **all decoder-containing architectures** (`p01_v2`, `r04`, `r04b`, `r05` — FAQ #11) and **brute-force cipher operation generators** (`r01, r02, r08` — FAQ #4) are disallowed for the final Private leaderboard selection (`sub_12..sub_14` remain logged strictly as historical Public LB benchmarks).
+
+### Compliant Architecture (`train_encoder_only.py`)
+- **`AlignedBidirectionalEncoder` (`enc_only_v1`, `25.87M` params)**: 8-layer pure bidirectional Transformer encoder (`d=512, n_heads=8, d_ff=1408, is_causal=False`), with Masked-LM parallel slot prediction (`mlm_head`), word-length prediction (`len_head`), A\* exact top-K extraction over independent slot logits, and TTA support-permutation fusion (`--test-tta 5 --beam-size 8`).
+- **Strict Rule Audit (#1–#20):** Trains solely on `train.csv` folds (`folds_task_strat5_seed42.csv`); uses word-prefix truncation (#13) and support shuffling (#7); reads `test.csv` supports strictly in `@torch.no_grad()` inference context (#1, #2, #15); resolves `TR*` supports dynamically via `task_groups[tid]` (#3); zero synthetic/permuted data (#9, #12), zero rule-distillation targets (#16), zero kNN retrieval (#19).
+
+### Verified 5-Fold & Reranker Results (`n=91,800` OOF Queries)
+
+| Stage / Submission | OOF Fold 0 | OOF Fold 1 | OOF Fold 3 | Combined 3-Fold (`n=91,800`) | Compliance Notes |
+|---|---|---|---|---|---|
+| `enc_only_v1` Solo (`Beam=8` ceiling) | `0.19729` (`0.26820`) | `0.20993` (`0.28935`) | `0.26670` (`0.36866`) | `0.22464` (`Acc@1=0.17966`) | Pure neural encoder only (`sub_15`, `sub_enc_only_5fold_wt.csv`) |
+| **`r13` Compliant Reranker (`eq_4way`)** | **`0.23585`** (`+0.03856`) | **`0.24961`** (`+0.03967`) | **`0.29209`** (`+0.02539`) | **`0.25918`** (`Acc@1=0.21630`) | **4-family GBDT (`LGB Bin/Rnk + XGB + CatBoost`) over top-8 neural beams (`sub_16`)** |
+
+- All 3 compliant candidates (`sub_16_r13_20261202_compliant_enc_reranker.csv`, `sub_enc_only_5fold_wt.csv`, `sub_15_enc_only_v1_5fold.csv`) passed `verify_submission.py --model none` (`4,700 × 3`, `pred_1 != pred_2 = 1.0000`, `raw_last_word = 0.0000`).

@@ -1,0 +1,22 @@
+{
+  "run_id": "enc_only_v1_f1",
+  "cfg": {
+    "d_model": 512,
+    "n_heads": 8,
+    "n_layers": 8,
+    "d_ff": 1408,
+    "dropout": 0.05
+  },
+  "params": 25870848,
+  "best_step": 11389,
+  "total_opt_steps": 11389,
+  "fast_val_acc2": 0.17142857142857143,
+  "elapsed_sec": 0.0,
+  "full_oof": {
+    "n": 30600,
+    "hits_at_1": 5183,
+    "hits_at_2": 6424,
+    "acc_at_1": 0.16937908496732026,
+    "acc_at_2": 0.2099346405228758
+  }
+}

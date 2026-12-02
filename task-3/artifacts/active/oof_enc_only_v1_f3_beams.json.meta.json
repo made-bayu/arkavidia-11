@@ -1,0 +1,17 @@
+{
+  "run_id": "enc_only_v1_f3",
+  "kind": "oof",
+  "shape": [
+    30600,
+    8
+  ],
+  "dtype": "json",
+  "rows": 30600,
+  "fold": 3,
+  "seed": 45,
+  "producer": "kaggle_kernels/enc_only_eval_boost/run_enc_eval_boost.py (bayudiatmika/ark3-enc-eval-boost)",
+  "sha256": "80173afa6694c125be02ac82dc9b559a1980262178362c0cb1c3d34ec007ba12",
+  "size_bytes": 8256287,
+  "status": "active",
+  "note": "Fold-3 full T* TTA-1 encoder OOF"
+}

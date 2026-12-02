@@ -1,0 +1,14 @@
+{
+  "run_id": "enc_only_v1_f0",
+  "kind": "metrics",
+  "shape": "json",
+  "dtype": "json",
+  "rows": 350,
+  "fold": 0,
+  "seed": 42,
+  "producer": "kaggle_kernels/enc_only_eval_boost/run_enc_eval_boost.py (bayudiatmika/ark3-enc-eval-boost)",
+  "sha256": "7a87b2689cf5fefc5b3f213a695033addb3a66755f28bbe0ed51db43e63d8764",
+  "size_bytes": 432,
+  "status": "active",
+  "note": "Fold-0 encoder metrics"
+}

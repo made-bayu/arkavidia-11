@@ -1,0 +1,20 @@
+{
+  "id": "bayudiatmika/ark3-enc-eval-boost",
+  "title": "ark3-enc-eval-boost",
+  "code_file": "run_enc_eval_boost.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "bayudiatmika/ark3-enc-ckpts"
+  ],
+  "competition_sources": [
+    "task-3-datavidia-11-0"
+  ],
+  "kernel_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4x2"
+}

@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/metrics_r13_20261202_compliant_enc_reranker.json",
+  "run_id": "r13_20261202_compliant_enc_reranker",
+  "shape": null,
+  "dtype": "json",
+  "rows": 91800,
+  "fold": "folds_013",
+  "seed": 42,
+  "producer": "scripts/train_compliant_reranker.py",
+  "sha256": "7e6bd1b685147f4407d9f49547e45a9a42bf928a6bed6dd009b0cf895bbe68f3",
+  "size_bytes": 1810,
+  "status": "active",
+  "note": "Compliant #18 reranker metrics."
+}

@@ -1,0 +1,17 @@
+{
+  "run_id": "enc_only_v1_f4",
+  "kind": "test-pred",
+  "shape": [
+    4700,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 4700,
+  "fold": 4,
+  "seed": 46,
+  "producer": "kaggle_kernels/enc_only_eval_boost/run_enc_eval_boost.py (bayudiatmika/ark3-enc-eval-boost)",
+  "sha256": "5fab7cae8ba021102b24c3f97bb19f3d30588d8d358a3a3fc5f1c10093ed7aa1",
+  "size_bytes": 2406528,
+  "status": "active",
+  "note": "Fold-4 encoder test-pred"
+}

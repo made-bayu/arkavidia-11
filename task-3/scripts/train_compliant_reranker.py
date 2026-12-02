@@ -74,7 +74,7 @@ def _build_compliant_cand_df(
             items = [("a", 0.5), ("b", 0.1)]
         items.sort(key=lambda x: -x[1])
         _, bm = _beam_stats(items[:4], enc_tta_div)
-        top_cands = items[:6]
+        top_cands = items[:8]
         sum_all = max(1e-9, sum(s for _, s in top_cands))
         top1_p = max(1e-9, bm["top1_p"])
 
@@ -149,12 +149,13 @@ def _build_compliant_cand_df(
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--folds", nargs="+", type=int, default=[0, 1, 3])
+    parser.add_argument("--folds", nargs="+", type=int, default=[0, 1, 2, 3, 4])
+    parser.add_argument("--fold-weights", nargs="+", type=float, default=[0.90, 0.90, 0.95, 1.35, 0.95])
     parser.add_argument("--enc-prefix", default="enc_only_v1")
-    parser.add_argument("--oof-tta", type=float, default=3.0)
+    parser.add_argument("--oof-tta", type=float, default=1.0)
     parser.add_argument("--test-tta", type=float, default=5.0)
-    parser.add_argument("--run-id", default="r13_compliant_enc_reranker")
-    parser.add_argument("--sub-name", default="sub_15_compliant_enc_rerank.csv")
+    parser.add_argument("--run-id", default="r13_20261202_compliant_enc_reranker")
+    parser.add_argument("--sub-name", default="sub_16_r13_20261202_compliant_enc_reranker.csv")
     parser.add_argument("--fuse-only", action="store_true")
     args = parser.parse_args()
 
@@ -163,6 +164,10 @@ def main() -> None:
     train["row_idx"] = train["row_id"].str.split("_").str[1].astype(int)
     folds_df = pd.read_csv(ARTIFACTS_EVIDENCE / "folds_task_strat5_seed42.csv")
 
+    fw = args.fold_weights
+    assert len(fw) == len(args.folds)
+    w_sum = sum(fw)
+
     # Fuse multi-fold encoder test beams cleanly
     f_test_beams = [json.loads((ARTIFACTS_ACTIVE / f"test_{args.enc_prefix}_f{k}_beams.json").read_text(encoding="utf-8")) for k in args.folds]
     n_test = len(sample_sub)
@@ -170,23 +175,23 @@ def main() -> None:
     fused_preds = []
     for i in range(n_test):
         agg: dict[str, float] = {}
-        for bl in f_test_beams:
+        for bl, w in zip(f_test_beams, fw):
             for word, sc in bl[i]:
                 ws = str(word).strip()
                 if ws:
-                    agg[ws] = agg.get(ws, 0.0) + (float(sc) / args.test_tta) / len(args.folds)
+                    agg[ws] = agg.get(ws, 0.0) + w * (float(sc) / args.test_tta) / w_sum
         items = sorted(agg.items(), key=lambda x: -x[1])
         p1 = items[0][0] if items else "a"
         p2 = items[1][0] if len(items) > 1 else ("b" if p1 == "a" else "a")
         fused_preds.append((p1, p2))
-        fused_test_beams.append([(w, float(s)) for w, s in items[:6]])
+        fused_test_beams.append([(w, float(s)) for w, s in items[:8]])
 
     fused_sub = sample_sub[["row_id"]].copy()
     fused_sub["pred_1"] = [p[0] for p in fused_preds]
     fused_sub["pred_2"] = [p[1] for p in fused_preds]
-    fused_csv = SUBMISSIONS_DIR / f"sub_enc_only_{len(args.folds)}fold.csv"
+    fused_csv = SUBMISSIONS_DIR / f"sub_enc_only_{len(args.folds)}fold_wt.csv"
     fused_sub.to_csv(fused_csv, index=False)
-    print(f"Saved pure encoder {len(args.folds)}-fold fused CSV: {fused_csv}")
+    print(f"Saved pure encoder {len(args.folds)}-fold weighted CSV: {fused_csv}", flush=True)
     if args.fuse_only:
         return
 
@@ -225,7 +230,21 @@ def main() -> None:
     cand_df["nest_fold"] = cand_df["tid"].map(tid_to_nest)
 
     res = _fit_eval_stack(cand_df, feat_names, targets, None, len(q_df), seed_offset=200)
-    print(f"Compliant reranker ({res['best_name']}) CV: Acc@1={res['best_metrics']['acc_at_1']:.5f} | Acc@2={res['best_metrics']['acc_at_2']:.5f}")
+    print(f"Compliant reranker ({res['best_name']}) ALL-OOF CV: Acc@1={res['best_metrics']['acc_at_1']:.5f} | Acc@2={res['best_metrics']['acc_at_2']:.5f}", flush=True)
+    p1_oof, p2_oof = res["preds"]
+    per_fold_metrics = {}
+    off = 0
+    for f, qf in zip(fold_ids, q_parts):
+        m_len = len(qf)
+        mf = accuracy_at_k(targets[off : off + m_len], p1_oof[off : off + m_len], p2_oof[off : off + m_len])
+        mfb = accuracy_at_k(targets[off : off + m_len], enc_arr[off : off + m_len, 0], enc_arr[off : off + m_len, 1])
+        per_fold_metrics[f"f{f}"] = {"rerank": mf, "encoder_solo": mfb}
+        print(f"  [Fold {f}] encoder_solo={mfb['acc_at_2']:.5f} -> rerank={mf['acc_at_2']:.5f} (delta={mf['acc_at_2']-mfb['acc_at_2']:+.5f})", flush=True)
+        oof_f = np.array(list(zip(p1_oof[off : off + m_len], p2_oof[off : off + m_len])), dtype="<U64")
+        op = ARTIFACTS_ACTIVE / f"oof_{args.run_id}_f{f}.npy"
+        np.save(op, oof_f)
+        write_meta_json(op, run_id=args.run_id, shape=list(oof_f.shape), dtype=str(oof_f.dtype), rows=m_len, fold=f, seed=42, producer="scripts/train_compliant_reranker.py", status="active", note=f"Compliant #18 reranker Fold-{f} OOF.")
+        off += m_len
 
     # Score fused test beams
     test_q = test[test["role"] == "query"].set_index("row_id").loc[sample_sub["row_id"]].reset_index()
@@ -239,17 +258,31 @@ def main() -> None:
     t_scores = _score_bundle(res, t_cand, feat_names)
     p1_t, p2_t = _extract_top2_masked(t_cand, t_scores, n_test, ban_echo=True, div_alpha=0.0)
 
-    bundle = {"models": res["models"], "zstats": res["zstats"], "mode": res["best_name"], "feat_names": feat_names}
+    bundle = {"models": res["models"], "zstats": res["zstats"], "mode": res["best_name"], "feat_names": feat_names, "fold_weights": fw}
     mp = ARTIFACTS_ACTIVE / f"model_{args.run_id}.joblib"
     joblib.dump(bundle, mp)
     write_meta_json(mp, run_id=args.run_id, shape=None, dtype="joblib", rows=len(cand_df), fold=f"folds_{''.join(map(str, fold_ids))}", seed=42, producer="scripts/train_compliant_reranker.py", status="active", note="FAQ #18-compliant 4-family stack over Encoder-Only beams.")
+
+    test_arr = np.array(list(zip(p1_t, p2_t)), dtype="<U64")
+    tp = ARTIFACTS_ACTIVE / f"test_{args.run_id}.npy"
+    np.save(tp, test_arr)
+    write_meta_json(tp, run_id=args.run_id, shape=list(test_arr.shape), dtype=str(test_arr.dtype), rows=n_test, fold=f"folds_{''.join(map(str, fold_ids))}", seed=42, producer="scripts/train_compliant_reranker.py", status="active", note="Compliant #18 reranker test predictions.")
 
     sub_out = sample_sub[["row_id"]].copy()
     sub_out["pred_1"] = p1_t
     sub_out["pred_2"] = p2_t
     sp = SUBMISSIONS_DIR / args.sub_name
     sub_out.to_csv(sp, index=False)
-    print(f"Saved {sp} in {time.time()-t0:.1f}s.")
+
+    metrics = {
+        "run_id": args.run_id, "elapsed_sec": round(time.time() - t0, 2),
+        "oof_folds": fold_ids, "fold_weights": fw, "selected_mode": res["best_name"],
+        "overall_cv": res["best_metrics"], "encoder_solo_overall": m_base, "per_fold": per_fold_metrics,
+    }
+    met_p = ARTIFACTS_ACTIVE / f"metrics_{args.run_id}.json"
+    met_p.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    write_meta_json(met_p, run_id=args.run_id, shape=None, dtype="json", rows=len(targets), fold=f"folds_{''.join(map(str, fold_ids))}", seed=42, producer="scripts/train_compliant_reranker.py", status="active", note="Compliant #18 reranker metrics.")
+    print(f"Saved {sp} in {time.time()-t0:.1f}s.", flush=True)
 
 
 if __name__ == "__main__":

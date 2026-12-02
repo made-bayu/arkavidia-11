@@ -1,0 +1,131 @@
+[{"stream_name":"stdout","time":5.477736385,"data":"Found script=/kaggle/input/datasets/bayudiatmika/ark3-enc-ckpts/train_encoder_only.py | ckpts=[0, 1, 2, 3, 4]\n"}
+,{"stream_name":"stdout","time":11.14482888,"data":"[WAVE1_BOOST_TEST @ 6s] GPU 0: 8 --grad-accum 2 --lr 5e-4 --eval-batch-size 32 --beam-size 8 --skip-pilot\n"}
+,{"stream_name":"stdout","time":11.145445734,"data":"[WAVE1_BOOST_TEST @ 6s] GPU 1: 8 --grad-accum 2 --lr 5e-4 --eval-batch-size 32 --beam-size 8 --skip-pilot\n"}
+,{"stream_name":"stdout","time":33.163493234,"data":"enc_only_v1 f1 | device=cuda:0 | world=1 | amp=torch.float16 | params=25,870,848 | train_tasks=24480 | pilot_q=2000\n"}
+,{"stream_name":"stdout","time":33.163814369,"data":"enc_only_v1 f3 | device=cuda:0 | world=1 | amp=torch.float16 | params=25,870,848 | train_tasks=24480 | pilot_q=2000\n"}
+,{"stream_name":"stdout","time":36.381234019,"data":"Unit test PASSED: pure bidirectional encoder | pad_diff=0.00e+00 | rev_attn_delta=1.22e-01\n"}
+,{"stream_name":"stdout","time":36.382215193,"data":"Unit test PASSED: pure bidirectional encoder | pad_diff=0.00e+00 | rev_attn_delta=6.56e-02\n"}
+,{"stream_name":"stdout","time":43.679682398,"data":"Resumed from /kaggle/input/datasets/bayudiatmika/ark3-enc-ckpts/model_enc_only_v1_f1.pt at step=10585, best_acc2=0.14857\n"}
+,{"stream_name":"stdout","time":43.682706892,"data":"Resumed from /kaggle/input/datasets/bayudiatmika/ark3-enc-ckpts/model_enc_only_v1_f3.pt at step=12065, best_acc2=0.29429\n"}
+,{"stream_name":"stdout","time":45.374695324,"data":"Step 10586/16000 | loss=0.9997 | lr=1.34e-04 | elapsed=1.7s\n"}
+,{"stream_name":"stdout","time":45.374730121,"data":"Step 12066/16000 | loss=1.1188 | lr=7.44e-05 | elapsed=1.7s\n"}
+,{"stream_name":"stdout","time":51.780042058,"data":"Step 10600/16000 | loss=1.1891 | lr=1.34e-04 | elapsed=8.1s\n"}
+,{"stream_name":"stdout","time":61.592258733,"data":"Step 12100/16000 | loss=1.1365 | lr=7.32e-05 | elapsed=17.9s\n"}
+,{"stream_name":"stdout","time":76.064653261,"data":"Step 10650/16000 | loss=1.2491 | lr=1.32e-04 | elapsed=32.4s\n"}
+,{"stream_name":"stdout","time":85.543777561,"data":"Step 12150/16000 | loss=1.1084 | lr=7.15e-05 | elapsed=41.9s\n"}
+,{"stream_name":"stdout","time":100.972252562,"data":"Step 10700/16000 | loss=1.1969 | lr=1.29e-04 | elapsed=57.3s\n"}
+,{"stream_name":"stdout","time":109.726814478,"data":"Step 12200/16000 | loss=1.1114 | lr=6.97e-05 | elapsed=66.0s\n"}
+,{"stream_name":"stdout","time":126.172950897,"data":"Step 10750/16000 | loss=1.1935 | lr=1.27e-04 | elapsed=82.5s\n"}
+,{"stream_name":"stdout","time":133.938707094,"data":"Step 12250/16000 | loss=1.0993 | lr=6.80e-05 | elapsed=90.3s\n"}
+,{"stream_name":"stdout","time":151.26236259,"data":"Step 10800/16000 | loss=1.2213 | lr=1.25e-04 | elapsed=107.6s\n"}
+,{"stream_name":"stdout","time":157.892425761,"data":"Step 12300/16000 | loss=1.0394 | lr=6.62e-05 | elapsed=114.2s\n"}
+,{"stream_name":"stdout","time":176.404445935,"data":"Step 10850/16000 | loss=1.1813 | lr=1.23e-04 | elapsed=132.7s\n"}
+,{"stream_name":"stdout","time":181.852415573,"data":"Step 12350/16000 | loss=1.0481 | lr=6.46e-05 | elapsed=138.2s\n"}
+,{"stream_name":"stdout","time":201.502909486,"data":"Step 10900/16000 | loss=1.1693 | lr=1.21e-04 | elapsed=157.8s\n"}
+,{"stream_name":"stdout","time":206.237258489,"data":"Step 12400/16000 | loss=1.0793 | lr=6.29e-05 | elapsed=162.6s\n"}
+,{"stream_name":"stdout","time":226.426559422,"data":"Step 10950/16000 | loss=1.1685 | lr=1.19e-04 | elapsed=182.7s\n"}
+,{"stream_name":"stdout","time":230.307958118,"data":"Step 12450/16000 | loss=1.0709 | lr=6.12e-05 | elapsed=186.6s\n"}
+,{"stream_name":"stdout","time":251.233634867,"data":"Step 11000/16000 | loss=1.1695 | lr=1.16e-04 | elapsed=207.6s\n"}
+,{"stream_name":"stdout","time":254.246965905,"data":"Step 12500/16000 | loss=1.1228 | lr=5.96e-05 | elapsed=210.6s\n"}
+,{"stream_name":"stdout","time":276.111640483,"data":"Step 11050/16000 | loss=1.2223 | lr=1.14e-04 | elapsed=232.4s\n"}
+,{"stream_name":"stdout","time":278.502612244,"data":"Step 12550/16000 | loss=1.0667 | lr=5.80e-05 | elapsed=234.8s\n"}
+,{"stream_name":"stdout","time":301.018913588,"data":"Step 11100/16000 | loss=1.1673 | lr=1.12e-04 | elapsed=257.3s\n"}
+,{"stream_name":"stdout","time":302.459568209,"data":"Step 12600/16000 | loss=1.1145 | lr=5.63e-05 | elapsed=258.8s\n"}
+,{"stream_name":"stdout","time":325.451425364,"data":"Step 11150/16000 | loss=1.1175 | lr=1.10e-04 | elapsed=281.8s\n"}
+,{"stream_name":"stdout","time":326.358148917,"data":"Step 12650/16000 | loss=1.1282 | lr=5.48e-05 | elapsed=282.7s\n"}
+,{"stream_name":"stdout","time":349.966305807,"data":"Step 11200/16000 | loss=1.1609 | lr=1.08e-04 | elapsed=306.3s\n"}
+,{"stream_name":"stdout","time":350.733975121,"data":"Step 12700/16000 | loss=1.0883 | lr=5.32e-05 | elapsed=307.1s\n"}
+,{"stream_name":"stdout","time":374.5233007,"data":"Step 12750/16000 | loss=1.0679 | lr=5.17e-05 | elapsed=330.8s\n"}
+,{"stream_name":"stdout","time":374.814581268,"data":"Step 11250/16000 | loss=1.1700 | lr=1.06e-04 | elapsed=331.1s\n"}
+,{"stream_name":"stdout","time":399.165358538,"data":"Step 12800/16000 | loss=1.0618 | lr=5.01e-05 | elapsed=355.5s\n"}
+,{"stream_name":"stdout","time":399.608220956,"data":"Step 11300/16000 | loss=1.1721 | lr=1.04e-04 | elapsed=355.9s\n"}
+,{"stream_name":"stdout","time":423.280736372,"data":"Step 12850/16000 | loss=1.0646 | lr=4.86e-05 | elapsed=379.6s\n"}
+,{"stream_name":"stdout","time":424.819552637,"data":"Step 11350/16000 | loss=1.1351 | lr=1.02e-04 | elapsed=381.1s\n"}
+,{"stream_name":"stdout","time":447.07165664,"data":"  [VAL @ step 12893, 400s] (3.2s) n=350 Acc@1=0.23429 Acc@2=0.29714\n"}
+,{"stream_name":"stdout","time":447.104519927,"data":"  [VAL @ step 11389, 400s] (3.3s) n=350 Acc@1=0.12857 Acc@2=0.17143\n"}
+,{"stream_name":"stdout","time":447.790561217,"data":"  -\u003e Saved BEST checkpoint /kaggle/working/model_enc_only_v1_f3.pt (0.29714)\n"}
+,{"stream_name":"stdout","time":447.82682559,"data":"  -\u003e Saved BEST checkpoint /kaggle/working/model_enc_only_v1_f1.pt (0.17143)\n"}
+,{"stream_name":"stdout","time":451.457588007,"data":"Step 12900/16000 | loss=1.0796 | lr=4.72e-05 | elapsed=407.8s\n"}
+,{"stream_name":"stdout","time":454.000526945,"data":"Step 11400/16000 | loss=1.1485 | lr=9.98e-05 | elapsed=410.3s\n"}
+,{"stream_name":"stdout","time":477.193684528,"data":"Step 12950/16000 | loss=1.0646 | lr=4.57e-05 | elapsed=433.5s\n"}
+,{"stream_name":"stdout","time":480.264157595,"data":"Step 11450/16000 | loss=1.1626 | lr=9.78e-05 | elapsed=436.6s\n"}
+,{"stream_name":"stdout","time":503.566183774,"data":"Step 13000/16000 | loss=1.0710 | lr=4.43e-05 | elapsed=459.9s\n"}
+,{"stream_name":"stdout","time":506.765270012,"data":"Step 11500/16000 | loss=1.1302 | lr=9.58e-05 | elapsed=463.1s\n"}
+,{"stream_name":"stdout","time":529.217665533,"data":"Step 13050/16000 | loss=1.0744 | lr=4.28e-05 | elapsed=485.5s\n"}
+,{"stream_name":"stdout","time":533.498691677,"data":"Step 11550/16000 | loss=1.1061 | lr=9.38e-05 | elapsed=489.8s\n"}
+,{"stream_name":"stdout","time":554.896778444,"data":"Step 13100/16000 | loss=1.0966 | lr=4.14e-05 | elapsed=511.2s\n"}
+,{"stream_name":"stdout","time":560.131890699,"data":"Step 11600/16000 | loss=1.1057 | lr=9.19e-05 | elapsed=516.5s\n"}
+,{"stream_name":"stdout","time":580.811316352,"data":"Step 13150/16000 | loss=1.1330 | lr=4.01e-05 | elapsed=537.1s\n"}
+,{"stream_name":"stdout","time":587.235873575,"data":"Step 11650/16000 | loss=1.1994 | lr=8.99e-05 | elapsed=543.6s\n"}
+,{"stream_name":"stdout","time":606.125847816,"data":"Step 13200/16000 | loss=1.1065 | lr=4.00e-05 | elapsed=562.4s\n"}
+,{"stream_name":"stdout","time":614.405883125,"data":"Step 11700/16000 | loss=1.1365 | lr=8.80e-05 | elapsed=570.7s\n"}
+,{"stream_name":"stdout","time":631.968334258,"data":"Step 13250/16000 | loss=1.1381 | lr=4.00e-05 | elapsed=588.3s\n"}
+,{"stream_name":"stdout","time":641.101995983,"data":"Step 11750/16000 | loss=1.1880 | lr=8.61e-05 | elapsed=597.4s\n"}
+,{"stream_name":"stdout","time":658.218275813,"data":"Step 13300/16000 | loss=1.1330 | lr=4.00e-05 | elapsed=614.5s\n"}
+,{"stream_name":"stdout","time":667.97157385,"data":"Step 11800/16000 | loss=1.1292 | lr=8.42e-05 | elapsed=624.3s\n"}
+,{"stream_name":"stdout","time":684.686814454,"data":"Step 13350/16000 | loss=1.1357 | lr=4.00e-05 | elapsed=641.0s\n"}
+,{"stream_name":"stdout","time":694.331996743,"data":"Step 11850/16000 | loss=1.1610 | lr=8.23e-05 | elapsed=650.7s\n"}
+,{"stream_name":"stdout","time":710.019911003,"data":"Step 13400/16000 | loss=1.0846 | lr=4.00e-05 | elapsed=666.3s\n"}
+,{"stream_name":"stdout","time":721.387352862,"data":"Step 11900/16000 | loss=1.1639 | lr=8.05e-05 | elapsed=677.7s\n"}
+,{"stream_name":"stdout","time":735.892995662,"data":"Step 13450/16000 | loss=1.1144 | lr=4.00e-05 | elapsed=692.2s\n"}
+,{"stream_name":"stdout","time":747.967843798,"data":"Step 11950/16000 | loss=1.1548 | lr=7.86e-05 | elapsed=704.3s\n"}
+,{"stream_name":"stdout","time":761.348378986,"data":"Step 13500/16000 | loss=1.0977 | lr=4.00e-05 | elapsed=717.7s\n"}
+,{"stream_name":"stdout","time":774.512048401,"data":"Step 12000/16000 | loss=1.1929 | lr=7.68e-05 | elapsed=730.8s\n"}
+,{"stream_name":"stdout","time":787.07063588,"data":"Step 13550/16000 | loss=1.1607 | lr=4.00e-05 | elapsed=743.4s\n"}
+,{"stream_name":"stdout","time":801.006815182,"data":"Step 12050/16000 | loss=1.1940 | lr=7.50e-05 | elapsed=757.3s\n"}
+,{"stream_name":"stdout","time":812.894026902,"data":"Step 13600/16000 | loss=1.1161 | lr=4.00e-05 | elapsed=769.2s\n"}
+,{"stream_name":"stdout","time":827.808809011,"data":"Step 12100/16000 | loss=1.1840 | lr=7.32e-05 | elapsed=784.1s\n"}
+,{"stream_name":"stdout","time":839.00279279,"data":"  [VAL @ step 13644, 792s] (3.2s) n=350 Acc@1=0.24571 Acc@2=0.29429\n"}
+,{"stream_name":"stdout","time":839.116465859,"data":"  [VAL @ step 12115, 792s] (3.2s) n=350 Acc@1=0.13714 Acc@2=0.16857\n"}
+,{"stream_name":"stdout","time":839.390667302,"data":"Stopping at step 13644 (elapsed=795.7s)\n"}
+,{"stream_name":"stdout","time":839.510226273,"data":"Stopping at step 12115 (elapsed=795.8s)\n"}
+,{"stream_name":"stdout","time":1065.259136542,"data":"Saved test submission /kaggle/working/sub_enc_only_v1_f3.csv: shape=(4700, 3)\n"}
+,{"stream_name":"stdout","time":1065.259409608,"data":"Done cleanly.\n"}
+,{"stream_name":"stdout","time":1072.351858357,"data":"Saved test submission /kaggle/working/sub_enc_only_v1_f1.csv: shape=(4700, 3)\n"}
+,{"stream_name":"stdout","time":1072.35218162,"data":"Done cleanly.\n"}
+,{"stream_name":"stdout","time":1073.663741179,"data":"[WAVE2_TEST_0_2 @ 1069s] GPU 0: 8 --grad-accum 2 --lr 5e-4 --eval-batch-size 32 --beam-size 8 --skip-pilot\n"}
+,{"stream_name":"stdout","time":1073.664419301,"data":"[WAVE2_TEST_0_2 @ 1069s] GPU 1: 8 --grad-accum 2 --lr 5e-4 --eval-batch-size 32 --beam-size 8 --skip-pilot\n"}
+,{"stream_name":"stdout","time":1078.708019045,"data":"enc_only_v1 f2 | device=cuda:0 | world=1 | amp=torch.float16 | params=25,870,848 | train_tasks=24480 | pilot_q=2000\n"}
+,{"stream_name":"stdout","time":1078.742860254,"data":"enc_only_v1 f0 | device=cuda:0 | world=1 | amp=torch.float16 | params=25,870,848 | train_tasks=24480 | pilot_q=2000\n"}
+,{"stream_name":"stdout","time":1078.998203286,"data":"Unit test PASSED: pure bidirectional encoder | pad_diff=0.00e+00 | rev_attn_delta=6.96e-02\n"}
+,{"stream_name":"stdout","time":1079.021499616,"data":"Unit test PASSED: pure bidirectional encoder | pad_diff=0.00e+00 | rev_attn_delta=6.53e-02\n"}
+,{"stream_name":"stdout","time":1084.968892034,"data":"Resumed from /kaggle/input/datasets/bayudiatmika/ark3-enc-ckpts/model_enc_only_v1_f2.pt at step=11847, best_acc2=0.21714\n"}
+,{"stream_name":"stdout","time":1085.209766514,"data":"Resumed from /kaggle/input/datasets/bayudiatmika/ark3-enc-ckpts/model_enc_only_v1_f0.pt at step=11954, best_acc2=0.21714\n"}
+,{"stream_name":"stdout","time":1311.187592704,"data":"Saved test submission /kaggle/working/sub_enc_only_v1_f2.csv: shape=(4700, 3)\n"}
+,{"stream_name":"stdout","time":1311.18779278,"data":"Done cleanly.\n"}
+,{"stream_name":"stdout","time":1318.77332698,"data":"Saved test submission /kaggle/working/sub_enc_only_v1_f0.csv: shape=(4700, 3)\n"}
+,{"stream_name":"stdout","time":1318.773499074,"data":"Done cleanly.\n"}
+,{"stream_name":"stdout","time":1319.834344948,"data":"[WAVE3_TEST4_OOF3 @ 1315s] GPU 0: 8 --grad-accum 2 --lr 5e-4 --eval-batch-size 32 --beam-size 8 --skip-pilot\n"}
+,{"stream_name":"stdout","time":1319.834997415,"data":"[WAVE3_TEST4_OOF3 @ 1315s] GPU 1: 8 --grad-accum 2 --lr 5e-4 --eval-batch-size 32 --beam-size 8 --skip-pilot\n"}
+,{"stream_name":"stdout","time":1325.054029743,"data":"enc_only_v1 f3 | device=cuda:0 | world=1 | amp=torch.float16 | params=25,870,848 | train_tasks=24480 | pilot_q=2000\n"}
+,{"stream_name":"stdout","time":1325.095647035,"data":"enc_only_v1 f4 | device=cuda:0 | world=1 | amp=torch.float16 | params=25,870,848 | train_tasks=24480 | pilot_q=2000\n"}
+,{"stream_name":"stdout","time":1325.353846721,"data":"Unit test PASSED: pure bidirectional encoder | pad_diff=0.00e+00 | rev_attn_delta=6.56e-02\n"}
+,{"stream_name":"stdout","time":1325.400128371,"data":"Unit test PASSED: pure bidirectional encoder | pad_diff=0.00e+00 | rev_attn_delta=1.00e-01\n"}
+,{"stream_name":"stdout","time":1326.629433011,"data":"Resumed from /kaggle/working/model_enc_only_v1_f3.pt at step=12893, best_acc2=0.29714\n"}
+,{"stream_name":"stdout","time":1329.958570942,"data":"Resumed from /kaggle/input/datasets/bayudiatmika/ark3-enc-ckpts/model_enc_only_v1_f4.pt at step=13063, best_acc2=0.20286\n"}
+,{"stream_name":"stdout","time":1563.460152741,"data":"Saved test submission /kaggle/working/sub_enc_only_v1_f4.csv: shape=(4700, 3)\n"}
+,{"stream_name":"stdout","time":1563.46026694,"data":"Done cleanly.\n"}
+,{"stream_name":"stdout","time":1605.881567727,"data":"[FULL FOLD 3 n=30600] Acc@1=0.20899 Acc@2=0.26670\n"}
+,{"stream_name":"stdout","time":1605.881845119,"data":"Done cleanly.\n"}
+,{"stream_name":"stdout","time":1606.902576917,"data":"[WAVE4_OOF01 @ 1602s] GPU 0: 8 --grad-accum 2 --lr 5e-4 --eval-batch-size 32 --beam-size 8 --skip-pilot\n"}
+,{"stream_name":"stdout","time":1606.903394116,"data":"[WAVE4_OOF01 @ 1602s] GPU 1: 8 --grad-accum 2 --lr 5e-4 --eval-batch-size 32 --beam-size 8 --skip-pilot\n"}
+,{"stream_name":"stdout","time":1612.108030446,"data":"enc_only_v1 f0 | device=cuda:0 | world=1 | amp=torch.float16 | params=25,870,848 | train_tasks=24480 | pilot_q=2000\n"}
+,{"stream_name":"stdout","time":1612.1155648,"data":"enc_only_v1 f1 | device=cuda:0 | world=1 | amp=torch.float16 | params=25,870,848 | train_tasks=24480 | pilot_q=2000\n"}
+,{"stream_name":"stdout","time":1612.390727087,"data":"Unit test PASSED: pure bidirectional encoder | pad_diff=0.00e+00 | rev_attn_delta=6.53e-02\n"}
+,{"stream_name":"stdout","time":1612.401422481,"data":"Unit test PASSED: pure bidirectional encoder | pad_diff=0.00e+00 | rev_attn_delta=1.22e-01\n"}
+,{"stream_name":"stdout","time":1613.703211218,"data":"Resumed from /kaggle/input/datasets/bayudiatmika/ark3-enc-ckpts/model_enc_only_v1_f0.pt at step=11954, best_acc2=0.21714\n"}
+,{"stream_name":"stdout","time":1613.710617741,"data":"Resumed from /kaggle/working/model_enc_only_v1_f1.pt at step=11389, best_acc2=0.17143\n"}
+,{"stream_name":"stdout","time":1894.25178825,"data":"[FULL FOLD 1 n=30600] Acc@1=0.16938 Acc@2=0.20993\n"}
+,{"stream_name":"stdout","time":1894.25211894,"data":"Done cleanly.\n"}
+,{"stream_name":"stdout","time":1898.991934839,"data":"[FULL FOLD 0 n=30600] Acc@1=0.16062 Acc@2=0.19729\n"}
+,{"stream_name":"stdout","time":1898.992251047,"data":"Done cleanly.\n"}
+,{"stream_name":"stdout","time":1899.913741386,"data":"Fusing available test folds: [0, 1, 2, 3, 4] @ elapsed=1895.0s\n"}
+,{"stream_name":"stdout","time":1900.265904377,"data":"Saved /kaggle/working/sub_enc_only_5fold.csv: shape=(4700, 3)\n"}
+,{"stream_name":"stdout","time":1900.265932223,"data":"ALL DONE cleanly in 1895.4s\n"}
+,{"stream_name":"stderr","time":1903.375667967,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1903.375698487,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1903.903377087,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1903.903402794,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1905.176941717,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1906.767368522,"data":"[NbConvertApp] Writing 308148 bytes to __results__.html\n"}
+]
