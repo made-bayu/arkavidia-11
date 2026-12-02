@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/model_enc_cmlm_v1_f3.pt",
+  "run_id": "enc_cmlm_v1_f3",
+  "shape": null,
+  "dtype": "pt",
+  "rows": 24480,
+  "fold": 3,
+  "seed": 45,
+  "producer": "kaggle_bundles/cmlm_enc_5fold/k_f3/run_cmlm_f3.py (antdb123/ark3-cmlm-f3)",
+  "sha256": "5fba4e181c947dd089974ceed3beaf6f856ed664d05569f26e73a7713fe1e4b4",
+  "size_bytes": 310536549,
+  "status": "active",
+  "note": "Best step-9337 Fold-3 CMLM Mask-Predict ckpt (fast_val=0.37143)"
+}

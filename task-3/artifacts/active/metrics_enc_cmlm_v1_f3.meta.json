@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/metrics_enc_cmlm_v1_f3.json",
+  "run_id": "enc_cmlm_v1_f3",
+  "shape": "json",
+  "dtype": "json",
+  "rows": 30600,
+  "fold": 3,
+  "seed": 45,
+  "producer": "kaggle_bundles/cmlm_enc_5fold/k_f3/run_cmlm_f3.py (antdb123/ark3-cmlm-f3)",
+  "sha256": "7d107b1d46fa3b8174ba53b237af80cb2baf087d1eeb08d10206dd3770d0b901",
+  "size_bytes": 434,
+  "status": "active",
+  "note": "Fold-3 CMLM Mask-Predict metrics (OOF=0.32350, Beam16=0.51242)"
+}

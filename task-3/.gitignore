@@ -14,6 +14,7 @@ artifacts/archive/
 f3 f4/
 encoder models/
 output_eval f4/
+out_cmlm_f*/
 
 # Python / Jupyter caches & credentials
 __pycache__/
