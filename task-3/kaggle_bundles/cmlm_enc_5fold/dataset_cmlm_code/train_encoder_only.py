@@ -1194,7 +1194,7 @@ def main() -> None:
         running_loss = 0.0
         log_steps = 0
         optimizer.zero_grad(set_to_none=True)
-        stop_flag = torch.tensor(0, device=device)
+        flags = torch.zeros(2, dtype=torch.long, device=device)
 
         for batch in dl:
             tok, role, widx, cidx, cum, wl, rc, tgt_y, loss_w, eq_pos, len_tgt = [x.to(device) for x in batch]
@@ -1237,10 +1237,25 @@ def main() -> None:
                     log_steps = 0
 
                 now = time.time()
-                do_eval = (now - last_eval_t >= args.eval_every_sec) or (opt_step >= args.max_steps) or (now - t_train_start >= max_sec)
-                if do_eval and not args.smoke:
-                    if is_main:
+                if is_main:
+                    do_eval_i = int(
+                        (not args.smoke)
+                        and (
+                            (now - last_eval_t >= args.eval_every_sec)
+                            or (opt_step >= args.max_steps)
+                            or (now - t_train_start >= max_sec)
+                        )
+                    )
+                    do_stop_i = int((opt_step >= args.max_steps) or ((now - t_train_start) >= max_sec))
+                    flags[0] = do_eval_i
+                    flags[1] = do_stop_i
+                    if do_eval_i:
                         last_eval_t = now
+                if is_ddp:
+                    dist.broadcast(flags, src=0)
+
+                if int(flags[0].item()) == 1:
+                    if is_main:
                         fast_n = min(350, len(val_episodes_2k))
                         t_e = time.time()
                         preds_fast, _ = predict_episodes_tta(
@@ -1276,11 +1291,7 @@ def main() -> None:
                     if is_ddp:
                         dist.barrier()
 
-                if is_main and ((opt_step >= args.max_steps) or ((now - t_train_start) >= max_sec)):
-                    stop_flag.fill_(1)
-                if is_ddp:
-                    dist.broadcast(stop_flag, src=0)
-                if int(stop_flag.item()) == 1:
+                if int(flags[1].item()) == 1:
                     if is_main:
                         print(f"Stopping at step {opt_step} (elapsed={time.time()-t_train_start:.1f}s)", flush=True)
                     break
