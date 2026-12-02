@@ -4,7 +4,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path("/kaggle/input")
-script = str(next(ROOT.rglob("train_encoder_only.py")))
+all_scripts = sorted(ROOT.rglob("train_encoder_only.py"))
+cmlm_scripts = [p for p in all_scripts if "--cmlm-prob" in p.read_text(encoding="utf-8")]
+script = str((cmlm_scripts or all_scripts)[0])
 ck2 = str(next(ROOT.rglob("model_enc_only_v1_f2.pt")))
 ck4 = str(next(ROOT.rglob("model_enc_only_v1_f4.pt")))
 

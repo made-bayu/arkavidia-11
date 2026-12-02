@@ -6,7 +6,9 @@ import torch
 
 FOLD = 1
 ROOT = Path("/kaggle/input")
-matches = list(ROOT.rglob("train_encoder_only.py"))
+all_scripts = sorted(ROOT.rglob("train_encoder_only.py"))
+cmlm_scripts = [p for p in all_scripts if "--cmlm-prob" in p.read_text(encoding="utf-8")]
+matches = cmlm_scripts or [p for p in all_scripts if "cmlm" in str(p).lower()] or all_scripts
 assert matches, f"train_encoder_only.py not found under {ROOT}"
 script = str(matches[0])
 
