@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/test_enc_only_v1_f2.npy",
+  "run_id": "enc_only_v1_f2",
+  "shape": [
+    4700,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 4700,
+  "fold": 2,
+  "seed": 44,
+  "producer": "kaggle_bundles/cmlm_enc_5fold/k_eval_f24/run_eval_f24.py (antdb123/ark3-enc-eval-f24)",
+  "sha256": "8adb1d98f3345769cfddafe7e3bdd60ac2fe1a033101428321c5fcb3065781ef",
+  "size_bytes": 2406528,
+  "status": "active",
+  "note": "Fold-2 TTA-5 beam=16 test preds"
+}

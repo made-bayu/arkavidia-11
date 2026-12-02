@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/oof_enc_only_v1_f4_beams.json",
+  "run_id": "enc_only_v1_f4",
+  "shape": "30600x16",
+  "dtype": "json",
+  "rows": 30600,
+  "fold": 4,
+  "seed": 46,
+  "producer": "kaggle_bundles/cmlm_enc_5fold/k_eval_f24/run_eval_f24.py (antdb123/ark3-enc-eval-f24)",
+  "sha256": "4be8e71044affd8a73bfd9b1dd41df129eb10b3e57f22d070e8338fa389c50b6",
+  "size_bytes": 16743086,
+  "status": "active",
+  "note": "Fold-4 OOF top-16 beam probs"
+}

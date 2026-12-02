@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/test_enc_only_v1_f2_beams.json",
+  "run_id": "enc_only_v1_f2",
+  "shape": "4700x16",
+  "dtype": "json",
+  "rows": 4700,
+  "fold": 2,
+  "seed": 44,
+  "producer": "kaggle_bundles/cmlm_enc_5fold/k_eval_f24/run_eval_f24.py (antdb123/ark3-enc-eval-f24)",
+  "sha256": "b22e8f218c91c8b9f41eb1d8d81cd6b1ae99925396138f3183fcc9454cee6d51",
+  "size_bytes": 2527983,
+  "status": "active",
+  "note": "Fold-2 TTA-5 top-16 test beam probs"
+}

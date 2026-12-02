@@ -11,5 +11,12 @@
   "best_step": 11847,
   "total_opt_steps": 11847,
   "fast_val_acc2": 0.21714285714285714,
-  "elapsed_sec": 0.0
+  "elapsed_sec": 0.0,
+  "full_oof": {
+    "n": 30600,
+    "hits_at_1": 6162,
+    "hits_at_2": 7768,
+    "acc_at_1": 0.20137254901960785,
+    "acc_at_2": 0.2538562091503268
+  }
 }

@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/oof_enc_only_v1_f4.npy",
+  "run_id": "enc_only_v1_f4",
+  "shape": [
+    30600,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 30600,
+  "fold": 4,
+  "seed": 46,
+  "producer": "kaggle_bundles/cmlm_enc_5fold/k_eval_f24/run_eval_f24.py (antdb123/ark3-enc-eval-f24)",
+  "sha256": "87c166a1f5082c90f415b4742e020a214cdb220d4f7859a778c0ec26d562ee01",
+  "size_bytes": 15667328,
+  "status": "active",
+  "note": "Fold-4 T*=30600 beam=16 OOF preds"
+}

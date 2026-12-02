@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/metrics_enc_only_v1_f4.json",
+  "run_id": "enc_only_v1_f4",
+  "shape": "json",
+  "dtype": "json",
+  "rows": 30600,
+  "fold": 4,
+  "seed": 46,
+  "producer": "kaggle_bundles/cmlm_enc_5fold/k_eval_f24/run_eval_f24.py (antdb123/ark3-enc-eval-f24)",
+  "sha256": "e39715e81f08dd4063f918d81d6a55ce943db0d405815ce28d67adc4bc41a348",
+  "size_bytes": 433,
+  "status": "active",
+  "note": "Fold-4 beam=16 full OOF metrics"
+}

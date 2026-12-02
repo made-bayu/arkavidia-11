@@ -1,0 +1,22 @@
+[{"stream_name":"stdout","time":1.146844981,"data":"GPU 0 -\u003e fold 2 beam=16 eval...\n"}
+,{"stream_name":"stdout","time":1.147668286,"data":"GPU 1 -\u003e fold 4 beam=16 eval...\n"}
+,{"stream_name":"stdout","time":13.745167881,"data":"enc_only_v1 f2 | device=cuda:0 | world=1 | amp=torch.float16 | params=25,870,848 | train_tasks=24480 | pilot_q=2000\n"}
+,{"stream_name":"stdout","time":13.746189306,"data":"enc_only_v1 f4 | device=cuda:0 | world=1 | amp=torch.float16 | params=25,870,848 | train_tasks=24480 | pilot_q=2000\n"}
+,{"stream_name":"stdout","time":15.106818284,"data":"Unit test PASSED: pure bidirectional + CMLM Mask-Predict | pad_diff=0.00e+00 | rev_attn_delta=1.00e-01\n"}
+,{"stream_name":"stdout","time":15.106860086,"data":"Unit test PASSED: pure bidirectional + CMLM Mask-Predict | pad_diff=0.00e+00 | rev_attn_delta=6.96e-02\n"}
+,{"stream_name":"stdout","time":22.595954835,"data":"Resumed from /kaggle/input/datasets/bayudiatmika/ark3-enc-ckpts/model_enc_only_v1_f4.pt at step=13063, best_acc2=0.20286\n"}
+,{"stream_name":"stdout","time":23.284061827,"data":"Resumed from /kaggle/input/datasets/bayudiatmika/ark3-enc-ckpts/model_enc_only_v1_f2.pt at step=11847, best_acc2=0.21714\n"}
+,{"stream_name":"stdout","time":254.871119824,"data":"Saved test submission /kaggle/working/sub_enc_only_v1_f4.csv: shape=(4700, 3)\n"}
+,{"stream_name":"stdout","time":273.19069832,"data":"Saved test submission /kaggle/working/sub_enc_only_v1_f2.csv: shape=(4700, 3)\n"}
+,{"stream_name":"stdout","time":544.085993152,"data":"[FULL FOLD 4 n=30600] Acc@1=0.18389 Acc@2=0.23029\n"}
+,{"stream_name":"stdout","time":544.08629129,"data":"Done cleanly.\n"}
+,{"stream_name":"stdout","time":585.207246595,"data":"[FULL FOLD 2 n=30600] Acc@1=0.20137 Acc@2=0.25386\n"}
+,{"stream_name":"stdout","time":585.207311584,"data":"Done cleanly.\n"}
+,{"stream_name":"stdout","time":586.170266625,"data":"DONE f2 + f4 beam=16 OOF and test cleanly!\n"}
+,{"stream_name":"stderr","time":588.283138958,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":588.283161433,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":588.51865683,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":588.51867998,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":589.482778807,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":590.393096415,"data":"[NbConvertApp] Writing 279099 bytes to __results__.html\n"}
+]
