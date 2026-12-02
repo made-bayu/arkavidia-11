@@ -1,7 +1,7 @@
 # Arkavidia 11 / Datavidia Task 3 (`task-3-datavidia-11-0`)
 
 Few-shot stateful cipher machine translation (**Accuracy@2** on query last word).  
-**Best 100% Rule-Compliant Private LB Candidate (FAQ #1–#20)**: [`submissions/sub_16_r13_20261202_compliant_enc_reranker.csv`](submissions/sub_16_r13_20261202_compliant_enc_reranker.csv) — **3-Fold Nested CV (`n=91,800`) Acc@2 = `0.25918`** (`Acc@1 = 0.21630`; `Fold 0 = 0.23585`, `Fold 1 = 0.24961`, `Fold 3 = 0.29209`), built on pure bidirectional Encoder-Only (`enc_only_v1`, `25.87M`, `is_causal=False`).  
+**Best 100% Rule-Compliant Private LB Candidate (FAQ #1–#20)**: [`submissions/sub_16_r13_20261202_compliant_enc_reranker.csv`](submissions/sub_16_r13_20261202_compliant_enc_reranker.csv) — **Public LB = `0.33475`** (`ref 59243196`), **3-Fold Nested CV (`n=91,800`) Acc@2 = `0.25918`** (`Acc@1 = 0.21630`; `Fold 0 = 0.23585`, `Fold 1 = 0.24961`, `Fold 3 = 0.29209`), built on pure bidirectional Encoder-Only (`enc_only_v1`, `25.87M`, `is_causal=False`).  
 **Zero-Feature-Engineering Pure Encoder Backup**: [`submissions/sub_enc_only_5fold_wt.csv`](submissions/sub_enc_only_5fold_wt.csv) (`[0.90,0.90,0.95,1.35,0.95]` weighted) & [`submissions/sub_15_enc_only_v1_5fold.csv`](submissions/sub_15_enc_only_v1_5fold.csv) — **3-Fold Solo OOF Acc@2 = `0.22464`** (`Acc@1 = 0.17966`, `f3 Beam8 = 0.36866`).  
 **Historical Non-Compliant Public LB Reference (Retired under Day-2 FAQ #4/#11)**: [`submissions/sub_14_r12_20261201_multifold_reranker_v5.csv`](submissions/sub_14_r12_20261201_multifold_reranker_v5.csv) — Public LB `0.79290` (`ref 59206218`, Rank `#28 / 129`) & [`sub_13`](submissions/sub_13_r11_20261201_lgbm_reranker_v4.csv) (`0.79148`).
 

@@ -17,4 +17,4 @@
 | sub_14 | `submissions/sub_14_r12_20261201_multifold_reranker_v5.csv` | `r12_20261201_multifold_reranker_v5` | `0.73951` (2-Fold `f0+f1` `0.74637 / 0.73265`) | **`0.79290`** (Rank #28 / 129) | 2026-12-01 | submitted_public_30pct_retired_faq4_faq11 |
 | sub_15 | `submissions/sub_15_enc_only_v1_5fold.csv` | `enc_only_v1` | `0.22464` (3-Fold `f0,f1,f3`, `n=91,800`; `f3=0.26670`) | pending | 2026-12-02 | verified_ready_compliant_pure_encoder |
 | sub_enc_wt | `submissions/sub_enc_only_5fold_wt.csv` | `enc_only_v1` | `0.22464` (weighted 5-fold test `[0.90,0.90,0.95,1.35,0.95]`) | pending | 2026-12-02 | verified_ready_compliant_pure_encoder_wt |
-| sub_16 | `submissions/sub_16_r13_20261202_compliant_enc_reranker.csv` | `r13_20261202_compliant_enc_reranker` | **`0.25918`** (3-Fold `f0,f1,f3`, `n=91,800`; `f3=0.29209`) | pending | 2026-12-02 | verified_ready_compliant_best_cv |
+| sub_16 | `submissions/sub_16_r13_20261202_compliant_enc_reranker.csv` | `r13_20261202_compliant_enc_reranker` | **`0.25918`** (3-Fold `f0,f1,f3`, `n=91,800`; `f3=0.29209`) | **`0.33475`** (`ref 59243196`) | 2026-12-02 | submitted_compliant_private_candidate |

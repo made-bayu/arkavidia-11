@@ -200,3 +200,4 @@ Following Day-2 organizer clarifications, **all decoder-containing architectures
 | **`r13` Compliant Reranker (`eq_4way`)** | **`0.23585`** (`+0.03856`) | **`0.24961`** (`+0.03967`) | **`0.29209`** (`+0.02539`) | **`0.25918`** (`Acc@1=0.21630`) | **4-family GBDT (`LGB Bin/Rnk + XGB + CatBoost`) over top-8 neural beams (`sub_16`)** |
 
 - All 3 compliant candidates (`sub_16_r13_20261202_compliant_enc_reranker.csv`, `sub_enc_only_5fold_wt.csv`, `sub_15_enc_only_v1_5fold.csv`) passed `verify_submission.py --model none` (`4,700 × 3`, `pred_1 != pred_2 = 1.0000`, `raw_last_word = 0.0000`).
+- **Compliant Public LB Confirmation:** Submitted `sub_16_r13_20261202_compliant_enc_reranker.csv` (`ref 59243196`) -> **`0.33475`** (`+0.07557` over 3-fold single-model `TTA=1` OOF `0.25918`, driven by 5-fold `TTA=5` weighted beam fusion across all 5 Encoder checkpoints).
