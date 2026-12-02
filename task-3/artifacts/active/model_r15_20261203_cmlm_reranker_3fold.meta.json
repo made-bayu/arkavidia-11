@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/model_r15_20261203_cmlm_reranker_3fold.joblib",
+  "run_id": "r15_20261203_cmlm_reranker_3fold",
+  "shape": null,
+  "dtype": "joblib",
+  "rows": 1467700,
+  "fold": "folds_023",
+  "seed": 42,
+  "producer": "scripts/train_compliant_reranker.py",
+  "sha256": "eccc30fcfc07c8de7bfda62222ccca8b294191b5f24e4ef6fbbba28c10e7b12d",
+  "size_bytes": 12094987,
+  "status": "active",
+  "note": "FAQ #18-compliant 4-family stack over Encoder-Only beams."
+}

@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/test_enc_cmlm_v1_f0.npy",
+  "run_id": "enc_cmlm_v1_f0",
+  "shape": [
+    4700,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 4700,
+  "fold": 0,
+  "seed": 42,
+  "producer": "kaggle_bundles/cmlm_enc_5fold/k_f0/run_cmlm_f0.py (antdb123/ark3-cmlm-f0)",
+  "sha256": "241e63c7813fe74e2c9ed09a513a38581d38712f95d0d53ca0d3dca204dc5e2b",
+  "size_bytes": 2406528,
+  "status": "active",
+  "note": "Fold-0 CMLM TTA-5 refine-3 beam-16 test preds"
+}

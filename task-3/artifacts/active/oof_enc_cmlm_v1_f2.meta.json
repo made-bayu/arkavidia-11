@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/oof_enc_cmlm_v1_f2.npy",
+  "run_id": "enc_cmlm_v1_f2",
+  "shape": [
+    30600,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 30600,
+  "fold": 2,
+  "seed": 44,
+  "producer": "kaggle_bundles/cmlm_enc_5fold/k_f2/run_cmlm_f2.py (antdb123/ark3-cmlm-f2)",
+  "sha256": "e88fe8cbaf3e471fb782aec1df3a60b2a275387bf67f16583a6bf5a0306d6d10",
+  "size_bytes": 15667328,
+  "status": "active",
+  "note": "Fold-2 CMLM TTA-2 refine-3 OOF preds (Acc@2=0.32814)"
+}

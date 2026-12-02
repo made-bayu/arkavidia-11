@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/metrics_r15_20261203_cmlm_reranker_3fold.json",
+  "run_id": "r15_20261203_cmlm_reranker_3fold",
+  "shape": null,
+  "dtype": "json",
+  "rows": 91800,
+  "fold": "folds_023",
+  "seed": 42,
+  "producer": "scripts/train_compliant_reranker.py",
+  "sha256": "3173450bc977d17a7994e1eedfb1e6d38a3e062cba6f18bfa1a1335dbf4b9e95",
+  "size_bytes": 1785,
+  "status": "active",
+  "note": "Compliant #18 reranker metrics."
+}

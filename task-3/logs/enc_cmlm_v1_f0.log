@@ -1,0 +1,239 @@
+[{"stream_name":"stdout","time":7.870731824,"data":"Found /kaggle/input/ark3-cmlm-code/train_encoder_only.py | GPUs=2 | fold=0 | warmstart=/kaggle/input/ark3-enc-ckpts/model_enc_only_v1_f0.pt\n"}
+,{"stream_name":"stderr","time":9.642808826,"data":"W1202 13:07:48.415000 20 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":9.642836283,"data":"W1202 13:07:48.415000 20 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":9.642843668,"data":"W1202 13:07:48.415000 20 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":9.642853598,"data":"W1202 13:07:48.415000 20 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":13.949128621,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"}
+,{"stream_name":"stderr","time":13.949165478,"data":"  return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":13.957467676,"data":"[rank0]:[W1202 13:07:52.777492595 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()\n"}
+,{"stream_name":"stdout","time":17.629849758,"data":"enc_cmlm_v1 f0 | device=cuda:0 | world=2 | amp=torch.float16 | params=25,870,848 | train_tasks=24480 | pilot_q=2000\n"}
+,{"stream_name":"stdout","time":19.163773564,"data":"Unit test PASSED: pure bidirectional + CMLM Mask-Predict | pad_diff=0.00e+00 | rev_attn_delta=6.53e-02\n"}
+,{"stream_name":"stdout","time":25.613288357,"data":"Warm-started model weights from /kaggle/input/ark3-enc-ckpts/model_enc_only_v1_f0.pt (step reset 0 -\u003e CMLM schedule)\n"}
+,{"stream_name":"stdout","time":27.258893,"data":"Step 1/10000 | loss=1.1681 | lr=1.75e-06 | elapsed=1.6s\n"}
+,{"stream_name":"stdout","time":55.048582971,"data":"Step 50/10000 | loss=1.2621 | lr=4.46e-05 | elapsed=29.4s\n"}
+,{"stream_name":"stdout","time":84.574247721,"data":"Step 100/10000 | loss=1.3413 | lr=8.84e-05 | elapsed=58.9s\n"}
+,{"stream_name":"stdout","time":113.08769386,"data":"Step 150/10000 | loss=1.3065 | lr=1.32e-04 | elapsed=87.5s\n"}
+,{"stream_name":"stdout","time":141.628818322,"data":"Step 200/10000 | loss=1.2998 | lr=1.76e-04 | elapsed=116.0s\n"}
+,{"stream_name":"stdout","time":170.539678405,"data":"Step 250/10000 | loss=1.2789 | lr=2.20e-04 | elapsed=144.9s\n"}
+,{"stream_name":"stdout","time":198.744532722,"data":"Step 300/10000 | loss=1.3362 | lr=2.63e-04 | elapsed=173.1s\n"}
+,{"stream_name":"stdout","time":227.591573692,"data":"Step 350/10000 | loss=1.3817 | lr=3.07e-04 | elapsed=202.0s\n"}
+,{"stream_name":"stdout","time":256.902669949,"data":"Step 400/10000 | loss=1.3232 | lr=3.50e-04 | elapsed=231.3s\n"}
+,{"stream_name":"stdout","time":286.348113867,"data":"Step 450/10000 | loss=1.3267 | lr=3.50e-04 | elapsed=260.7s\n"}
+,{"stream_name":"stdout","time":314.852295223,"data":"Step 500/10000 | loss=1.3542 | lr=3.50e-04 | elapsed=289.2s\n"}
+,{"stream_name":"stdout","time":343.846757999,"data":"Step 550/10000 | loss=1.3141 | lr=3.50e-04 | elapsed=318.2s\n"}
+,{"stream_name":"stdout","time":372.218382102,"data":"Step 600/10000 | loss=1.4303 | lr=3.50e-04 | elapsed=346.6s\n"}
+,{"stream_name":"stdout","time":400.670432351,"data":"Step 650/10000 | loss=1.3899 | lr=3.49e-04 | elapsed=375.0s\n"}
+,{"stream_name":"stdout","time":429.458387262,"data":"Step 700/10000 | loss=1.3450 | lr=3.49e-04 | elapsed=403.8s\n"}
+,{"stream_name":"stdout","time":458.68584592,"data":"Step 750/10000 | loss=1.2658 | lr=3.49e-04 | elapsed=433.1s\n"}
+,{"stream_name":"stdout","time":487.471336965,"data":"Step 800/10000 | loss=1.3675 | lr=3.49e-04 | elapsed=461.8s\n"}
+,{"stream_name":"stdout","time":515.954742186,"data":"Step 850/10000 | loss=1.2917 | lr=3.48e-04 | elapsed=490.3s\n"}
+,{"stream_name":"stdout","time":544.561211294,"data":"Step 900/10000 | loss=1.3068 | lr=3.48e-04 | elapsed=518.9s\n"}
+,{"stream_name":"stdout","time":573.697642472,"data":"Step 950/10000 | loss=1.3399 | lr=3.47e-04 | elapsed=548.1s\n"}
+,{"stream_name":"stdout","time":602.527107417,"data":"Step 1000/10000 | loss=1.3845 | lr=3.47e-04 | elapsed=576.9s\n"}
+,{"stream_name":"stdout","time":630.75138673,"data":"Step 1050/10000 | loss=1.3443 | lr=3.46e-04 | elapsed=605.1s\n"}
+,{"stream_name":"stdout","time":659.484297338,"data":"Step 1100/10000 | loss=1.3514 | lr=3.45e-04 | elapsed=633.8s\n"}
+,{"stream_name":"stdout","time":688.015062543,"data":"Step 1150/10000 | loss=1.3533 | lr=3.45e-04 | elapsed=662.4s\n"}
+,{"stream_name":"stdout","time":716.748468538,"data":"Step 1200/10000 | loss=1.2781 | lr=3.44e-04 | elapsed=691.1s\n"}
+,{"stream_name":"stdout","time":744.763439019,"data":"Step 1250/10000 | loss=1.3517 | lr=3.43e-04 | elapsed=719.1s\n"}
+,{"stream_name":"stdout","time":773.674377766,"data":"Step 1300/10000 | loss=1.2605 | lr=3.42e-04 | elapsed=748.0s\n"}
+,{"stream_name":"stdout","time":801.961651715,"data":"Step 1350/10000 | loss=1.2874 | lr=3.42e-04 | elapsed=776.3s\n"}
+,{"stream_name":"stdout","time":830.191899855,"data":"Step 1400/10000 | loss=1.3019 | lr=3.41e-04 | elapsed=804.6s\n"}
+,{"stream_name":"stdout","time":858.871396021,"data":"Step 1450/10000 | loss=1.3508 | lr=3.40e-04 | elapsed=833.2s\n"}
+,{"stream_name":"stdout","time":888.00195845,"data":"Step 1500/10000 | loss=1.3368 | lr=3.39e-04 | elapsed=862.4s\n"}
+,{"stream_name":"stdout","time":916.819302465,"data":"Step 1550/10000 | loss=1.2873 | lr=3.38e-04 | elapsed=891.2s\n"}
+,{"stream_name":"stdout","time":938.967144323,"data":"  [VAL @ step 1566, 900s] (13.1s) n=350 Acc@1=0.19429 Acc@2=0.23143\n"}
+,{"stream_name":"stdout","time":939.48917765,"data":"  -\u003e Saved BEST checkpoint /kaggle/working/model_enc_cmlm_v1_f0.pt (0.23143)\n"}
+,{"stream_name":"stderr","time":939.490177979,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"}
+,{"stream_name":"stderr","time":939.490194564,"data":"  return func(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":959.585995324,"data":"Step 1600/10000 | loss=1.3413 | lr=3.37e-04 | elapsed=934.0s\n"}
+,{"stream_name":"stdout","time":988.412767477,"data":"Step 1650/10000 | loss=1.3119 | lr=3.36e-04 | elapsed=962.8s\n"}
+,{"stream_name":"stdout","time":1017.099435288,"data":"Step 1700/10000 | loss=1.2582 | lr=3.34e-04 | elapsed=991.5s\n"}
+,{"stream_name":"stdout","time":1045.601856921,"data":"Step 1750/10000 | loss=1.2582 | lr=3.33e-04 | elapsed=1020.0s\n"}
+,{"stream_name":"stdout","time":1074.262075079,"data":"Step 1800/10000 | loss=1.2855 | lr=3.32e-04 | elapsed=1048.6s\n"}
+,{"stream_name":"stdout","time":1102.966623492,"data":"Step 1850/10000 | loss=1.2693 | lr=3.31e-04 | elapsed=1077.3s\n"}
+,{"stream_name":"stdout","time":1131.82243293,"data":"Step 1900/10000 | loss=1.2648 | lr=3.29e-04 | elapsed=1106.2s\n"}
+,{"stream_name":"stdout","time":1160.80389256,"data":"Step 1950/10000 | loss=1.2939 | lr=3.28e-04 | elapsed=1135.2s\n"}
+,{"stream_name":"stdout","time":1189.545355341,"data":"Step 2000/10000 | loss=1.2557 | lr=3.27e-04 | elapsed=1163.9s\n"}
+,{"stream_name":"stdout","time":1217.957338075,"data":"Step 2050/10000 | loss=1.3160 | lr=3.25e-04 | elapsed=1192.3s\n"}
+,{"stream_name":"stdout","time":1247.333965786,"data":"Step 2100/10000 | loss=1.2637 | lr=3.24e-04 | elapsed=1221.7s\n"}
+,{"stream_name":"stdout","time":1276.076310531,"data":"Step 2150/10000 | loss=1.2995 | lr=3.22e-04 | elapsed=1250.4s\n"}
+,{"stream_name":"stdout","time":1305.607316004,"data":"Step 2200/10000 | loss=1.2747 | lr=3.21e-04 | elapsed=1280.0s\n"}
+,{"stream_name":"stdout","time":1334.485186607,"data":"Step 2250/10000 | loss=1.2988 | lr=3.19e-04 | elapsed=1308.9s\n"}
+,{"stream_name":"stdout","time":1363.178409382,"data":"Step 2300/10000 | loss=1.2649 | lr=3.17e-04 | elapsed=1337.5s\n"}
+,{"stream_name":"stdout","time":1391.497332674,"data":"Step 2350/10000 | loss=1.2517 | lr=3.16e-04 | elapsed=1365.9s\n"}
+,{"stream_name":"stdout","time":1420.168761583,"data":"Step 2400/10000 | loss=1.2943 | lr=3.14e-04 | elapsed=1394.5s\n"}
+,{"stream_name":"stdout","time":1449.131562965,"data":"Step 2450/10000 | loss=1.3216 | lr=3.12e-04 | elapsed=1423.5s\n"}
+,{"stream_name":"stdout","time":1477.501331312,"data":"Step 2500/10000 | loss=1.2007 | lr=3.10e-04 | elapsed=1451.9s\n"}
+,{"stream_name":"stdout","time":1506.327480172,"data":"Step 2550/10000 | loss=1.2964 | lr=3.08e-04 | elapsed=1480.7s\n"}
+,{"stream_name":"stdout","time":1535.395733358,"data":"Step 2600/10000 | loss=1.3049 | lr=3.07e-04 | elapsed=1509.8s\n"}
+,{"stream_name":"stdout","time":1564.508271667,"data":"Step 2650/10000 | loss=1.2567 | lr=3.05e-04 | elapsed=1538.9s\n"}
+,{"stream_name":"stdout","time":1594.010125288,"data":"Step 2700/10000 | loss=1.2615 | lr=3.03e-04 | elapsed=1568.4s\n"}
+,{"stream_name":"stdout","time":1623.01502791,"data":"Step 2750/10000 | loss=1.2552 | lr=3.01e-04 | elapsed=1597.4s\n"}
+,{"stream_name":"stdout","time":1652.087378365,"data":"Step 2800/10000 | loss=1.2212 | lr=2.99e-04 | elapsed=1626.5s\n"}
+,{"stream_name":"stdout","time":1680.720025281,"data":"Step 2850/10000 | loss=1.2101 | lr=2.97e-04 | elapsed=1655.1s\n"}
+,{"stream_name":"stdout","time":1709.139238386,"data":"Step 2900/10000 | loss=1.1862 | lr=2.95e-04 | elapsed=1683.5s\n"}
+,{"stream_name":"stdout","time":1738.04659138,"data":"Step 2950/10000 | loss=1.1810 | lr=2.93e-04 | elapsed=1712.4s\n"}
+,{"stream_name":"stdout","time":1766.675185812,"data":"Step 3000/10000 | loss=1.2289 | lr=2.90e-04 | elapsed=1741.0s\n"}
+,{"stream_name":"stdout","time":1795.417703077,"data":"Step 3050/10000 | loss=1.1319 | lr=2.88e-04 | elapsed=1769.8s\n"}
+,{"stream_name":"stdout","time":1824.734093822,"data":"Step 3100/10000 | loss=1.2096 | lr=2.86e-04 | elapsed=1799.1s\n"}
+,{"stream_name":"stdout","time":1838.769337093,"data":"  [VAL @ step 3103, 1801s] (12.4s) n=350 Acc@1=0.25714 Acc@2=0.29714\n"}
+,{"stream_name":"stdout","time":1839.509525635,"data":"  -\u003e Saved BEST checkpoint /kaggle/working/model_enc_cmlm_v1_f0.pt (0.29714)\n"}
+,{"stream_name":"stdout","time":1866.108422085,"data":"Step 3150/10000 | loss=1.2151 | lr=2.84e-04 | elapsed=1840.5s\n"}
+,{"stream_name":"stdout","time":1895.220881522,"data":"Step 3200/10000 | loss=1.2423 | lr=2.82e-04 | elapsed=1869.6s\n"}
+,{"stream_name":"stdout","time":1924.263876879,"data":"Step 3250/10000 | loss=1.2373 | lr=2.79e-04 | elapsed=1898.6s\n"}
+,{"stream_name":"stdout","time":1953.047639455,"data":"Step 3300/10000 | loss=1.2042 | lr=2.77e-04 | elapsed=1927.4s\n"}
+,{"stream_name":"stdout","time":1982.07332006,"data":"Step 3350/10000 | loss=1.1514 | lr=2.75e-04 | elapsed=1956.4s\n"}
+,{"stream_name":"stdout","time":2010.420778212,"data":"Step 3400/10000 | loss=1.2632 | lr=2.72e-04 | elapsed=1984.8s\n"}
+,{"stream_name":"stdout","time":2039.293651399,"data":"Step 3450/10000 | loss=1.2030 | lr=2.70e-04 | elapsed=2013.7s\n"}
+,{"stream_name":"stdout","time":2068.549786222,"data":"Step 3500/10000 | loss=1.1464 | lr=2.67e-04 | elapsed=2042.9s\n"}
+,{"stream_name":"stdout","time":2097.313138013,"data":"Step 3550/10000 | loss=1.2147 | lr=2.65e-04 | elapsed=2071.7s\n"}
+,{"stream_name":"stdout","time":2125.647048434,"data":"Step 3600/10000 | loss=1.1426 | lr=2.62e-04 | elapsed=2100.0s\n"}
+,{"stream_name":"stdout","time":2154.557608714,"data":"Step 3650/10000 | loss=1.2454 | lr=2.60e-04 | elapsed=2128.9s\n"}
+,{"stream_name":"stdout","time":2183.273210247,"data":"Step 3700/10000 | loss=1.2203 | lr=2.57e-04 | elapsed=2157.6s\n"}
+,{"stream_name":"stdout","time":2211.859264589,"data":"Step 3750/10000 | loss=1.1745 | lr=2.55e-04 | elapsed=2186.2s\n"}
+,{"stream_name":"stdout","time":2240.697932341,"data":"Step 3800/10000 | loss=1.1932 | lr=2.52e-04 | elapsed=2215.1s\n"}
+,{"stream_name":"stdout","time":2269.692173617,"data":"Step 3850/10000 | loss=1.1729 | lr=2.50e-04 | elapsed=2244.1s\n"}
+,{"stream_name":"stdout","time":2298.035886124,"data":"Step 3900/10000 | loss=1.2179 | lr=2.47e-04 | elapsed=2272.4s\n"}
+,{"stream_name":"stdout","time":2326.20208065,"data":"Step 3950/10000 | loss=1.1705 | lr=2.45e-04 | elapsed=2300.6s\n"}
+,{"stream_name":"stdout","time":2355.327354203,"data":"Step 4000/10000 | loss=1.1045 | lr=2.42e-04 | elapsed=2329.7s\n"}
+,{"stream_name":"stdout","time":2384.371881637,"data":"Step 4050/10000 | loss=1.1440 | lr=2.39e-04 | elapsed=2358.7s\n"}
+,{"stream_name":"stdout","time":2413.188125546,"data":"Step 4100/10000 | loss=1.1886 | lr=2.37e-04 | elapsed=2387.6s\n"}
+,{"stream_name":"stdout","time":2441.97923171,"data":"Step 4150/10000 | loss=1.1902 | lr=2.34e-04 | elapsed=2416.3s\n"}
+,{"stream_name":"stdout","time":2471.39830752,"data":"Step 4200/10000 | loss=1.1836 | lr=2.31e-04 | elapsed=2445.8s\n"}
+,{"stream_name":"stdout","time":2500.056854013,"data":"Step 4250/10000 | loss=1.1503 | lr=2.29e-04 | elapsed=2474.4s\n"}
+,{"stream_name":"stdout","time":2528.531260033,"data":"Step 4300/10000 | loss=1.2293 | lr=2.26e-04 | elapsed=2502.9s\n"}
+,{"stream_name":"stdout","time":2557.495410673,"data":"Step 4350/10000 | loss=1.1632 | lr=2.23e-04 | elapsed=2531.9s\n"}
+,{"stream_name":"stdout","time":2586.681740665,"data":"Step 4400/10000 | loss=1.2403 | lr=2.20e-04 | elapsed=2561.0s\n"}
+,{"stream_name":"stdout","time":2615.777594433,"data":"Step 4450/10000 | loss=1.1637 | lr=2.18e-04 | elapsed=2590.1s\n"}
+,{"stream_name":"stdout","time":2644.542977771,"data":"Step 4500/10000 | loss=1.1345 | lr=2.15e-04 | elapsed=2618.9s\n"}
+,{"stream_name":"stdout","time":2673.103176557,"data":"Step 4550/10000 | loss=1.1414 | lr=2.12e-04 | elapsed=2647.5s\n"}
+,{"stream_name":"stdout","time":2701.980523571,"data":"Step 4600/10000 | loss=1.1769 | lr=2.09e-04 | elapsed=2676.3s\n"}
+,{"stream_name":"stdout","time":2739.340530993,"data":"  [VAL @ step 4643, 2701s] (12.6s) n=350 Acc@1=0.26571 Acc@2=0.31714\n"}
+,{"stream_name":"stdout","time":2740.115407989,"data":"  -\u003e Saved BEST checkpoint /kaggle/working/model_enc_cmlm_v1_f0.pt (0.31714)\n"}
+,{"stream_name":"stdout","time":2743.936673342,"data":"Step 4650/10000 | loss=1.0801 | lr=2.06e-04 | elapsed=2718.3s\n"}
+,{"stream_name":"stdout","time":2773.280649638,"data":"Step 4700/10000 | loss=1.1572 | lr=2.04e-04 | elapsed=2747.6s\n"}
+,{"stream_name":"stdout","time":2801.688088857,"data":"Step 4750/10000 | loss=1.1260 | lr=2.01e-04 | elapsed=2776.1s\n"}
+,{"stream_name":"stdout","time":2830.131455885,"data":"Step 4800/10000 | loss=1.1275 | lr=1.98e-04 | elapsed=2804.5s\n"}
+,{"stream_name":"stdout","time":2858.863866874,"data":"Step 4850/10000 | loss=1.0406 | lr=1.95e-04 | elapsed=2833.2s\n"}
+,{"stream_name":"stdout","time":2887.917755287,"data":"Step 4900/10000 | loss=1.1122 | lr=1.92e-04 | elapsed=2862.3s\n"}
+,{"stream_name":"stdout","time":2916.454150401,"data":"Step 4950/10000 | loss=1.0813 | lr=1.89e-04 | elapsed=2890.8s\n"}
+,{"stream_name":"stdout","time":2945.694121781,"data":"Step 5000/10000 | loss=1.0710 | lr=1.86e-04 | elapsed=2920.1s\n"}
+,{"stream_name":"stdout","time":2974.718684484,"data":"Step 5050/10000 | loss=1.0843 | lr=1.84e-04 | elapsed=2949.1s\n"}
+,{"stream_name":"stdout","time":3003.502628311,"data":"Step 5100/10000 | loss=1.1590 | lr=1.81e-04 | elapsed=2977.9s\n"}
+,{"stream_name":"stdout","time":3032.582632676,"data":"Step 5150/10000 | loss=1.1897 | lr=1.78e-04 | elapsed=3006.9s\n"}
+,{"stream_name":"stdout","time":3061.323484005,"data":"Step 5200/10000 | loss=1.1475 | lr=1.75e-04 | elapsed=3035.7s\n"}
+,{"stream_name":"stdout","time":3089.724727177,"data":"Step 5250/10000 | loss=1.1090 | lr=1.72e-04 | elapsed=3064.1s\n"}
+,{"stream_name":"stdout","time":3118.376078052,"data":"Step 5300/10000 | loss=1.1119 | lr=1.69e-04 | elapsed=3092.7s\n"}
+,{"stream_name":"stdout","time":3147.109741028,"data":"Step 5350/10000 | loss=1.0241 | lr=1.66e-04 | elapsed=3121.5s\n"}
+,{"stream_name":"stdout","time":3175.652519833,"data":"Step 5400/10000 | loss=1.1106 | lr=1.64e-04 | elapsed=3150.0s\n"}
+,{"stream_name":"stdout","time":3204.229612665,"data":"Step 5450/10000 | loss=1.0615 | lr=1.61e-04 | elapsed=3178.6s\n"}
+,{"stream_name":"stdout","time":3232.923080353,"data":"Step 5500/10000 | loss=1.1050 | lr=1.58e-04 | elapsed=3207.3s\n"}
+,{"stream_name":"stdout","time":3261.724124438,"data":"Step 5550/10000 | loss=1.0593 | lr=1.55e-04 | elapsed=3236.1s\n"}
+,{"stream_name":"stdout","time":3290.417176168,"data":"Step 5600/10000 | loss=1.0931 | lr=1.52e-04 | elapsed=3264.8s\n"}
+,{"stream_name":"stdout","time":3319.698916087,"data":"Step 5650/10000 | loss=1.0599 | lr=1.49e-04 | elapsed=3294.1s\n"}
+,{"stream_name":"stdout","time":3348.420049788,"data":"Step 5700/10000 | loss=1.1193 | lr=1.46e-04 | elapsed=3322.8s\n"}
+,{"stream_name":"stdout","time":3377.554554065,"data":"Step 5750/10000 | loss=1.0507 | lr=1.44e-04 | elapsed=3351.9s\n"}
+,{"stream_name":"stdout","time":3406.614132978,"data":"Step 5800/10000 | loss=1.1188 | lr=1.41e-04 | elapsed=3381.0s\n"}
+,{"stream_name":"stdout","time":3435.469865738,"data":"Step 5850/10000 | loss=1.0617 | lr=1.38e-04 | elapsed=3409.8s\n"}
+,{"stream_name":"stdout","time":3465.122141498,"data":"Step 5900/10000 | loss=1.0758 | lr=1.35e-04 | elapsed=3439.5s\n"}
+,{"stream_name":"stdout","time":3493.812149116,"data":"Step 5950/10000 | loss=1.0609 | lr=1.32e-04 | elapsed=3468.2s\n"}
+,{"stream_name":"stdout","time":3522.856385035,"data":"Step 6000/10000 | loss=1.0316 | lr=1.30e-04 | elapsed=3497.2s\n"}
+,{"stream_name":"stdout","time":3551.181209937,"data":"Step 6050/10000 | loss=1.0362 | lr=1.27e-04 | elapsed=3525.5s\n"}
+,{"stream_name":"stdout","time":3580.202400097,"data":"Step 6100/10000 | loss=1.1317 | lr=1.24e-04 | elapsed=3554.6s\n"}
+,{"stream_name":"stdout","time":3608.693237394,"data":"Step 6150/10000 | loss=1.0994 | lr=1.21e-04 | elapsed=3583.1s\n"}
+,{"stream_name":"stdout","time":3640.531737153,"data":"  [VAL @ step 6182, 3602s] (13.3s) n=350 Acc@1=0.25143 Acc@2=0.32857\n"}
+,{"stream_name":"stdout","time":3641.305629458,"data":"  -\u003e Saved BEST checkpoint /kaggle/working/model_enc_cmlm_v1_f0.pt (0.32857)\n"}
+,{"stream_name":"stdout","time":3651.512482941,"data":"Step 6200/10000 | loss=1.1405 | lr=1.19e-04 | elapsed=3625.9s\n"}
+,{"stream_name":"stdout","time":3680.708803489,"data":"Step 6250/10000 | loss=1.0031 | lr=1.16e-04 | elapsed=3655.1s\n"}
+,{"stream_name":"stdout","time":3710.020212798,"data":"Step 6300/10000 | loss=1.0413 | lr=1.13e-04 | elapsed=3684.4s\n"}
+,{"stream_name":"stdout","time":3738.613743287,"data":"Step 6350/10000 | loss=0.9896 | lr=1.11e-04 | elapsed=3713.0s\n"}
+,{"stream_name":"stdout","time":3767.004344443,"data":"Step 6400/10000 | loss=1.0675 | lr=1.08e-04 | elapsed=3741.4s\n"}
+,{"stream_name":"stdout","time":3795.222332957,"data":"Step 6450/10000 | loss=1.1177 | lr=1.05e-04 | elapsed=3769.6s\n"}
+,{"stream_name":"stdout","time":3824.194724974,"data":"Step 6500/10000 | loss=1.0416 | lr=1.03e-04 | elapsed=3798.6s\n"}
+,{"stream_name":"stdout","time":3853.208064571,"data":"Step 6550/10000 | loss=1.1158 | lr=1.00e-04 | elapsed=3827.6s\n"}
+,{"stream_name":"stdout","time":3882.240391042,"data":"Step 6600/10000 | loss=1.0241 | lr=9.76e-05 | elapsed=3856.6s\n"}
+,{"stream_name":"stdout","time":3911.0958799,"data":"Step 6650/10000 | loss=1.0026 | lr=9.50e-05 | elapsed=3885.5s\n"}
+,{"stream_name":"stdout","time":3939.275614931,"data":"Step 6700/10000 | loss=1.0045 | lr=9.25e-05 | elapsed=3913.6s\n"}
+,{"stream_name":"stdout","time":3967.930389964,"data":"Step 6750/10000 | loss=1.0582 | lr=9.00e-05 | elapsed=3942.3s\n"}
+,{"stream_name":"stdout","time":3997.114834647,"data":"Step 6800/10000 | loss=1.0542 | lr=8.75e-05 | elapsed=3971.5s\n"}
+,{"stream_name":"stdout","time":4025.535439685,"data":"Step 6850/10000 | loss=1.0566 | lr=8.50e-05 | elapsed=3999.9s\n"}
+,{"stream_name":"stdout","time":4054.537896994,"data":"Step 6900/10000 | loss=1.0224 | lr=8.26e-05 | elapsed=4028.9s\n"}
+,{"stream_name":"stdout","time":4083.200840571,"data":"Step 6950/10000 | loss=1.0737 | lr=8.02e-05 | elapsed=4057.6s\n"}
+,{"stream_name":"stdout","time":4111.737474023,"data":"Step 7000/10000 | loss=1.0269 | lr=7.78e-05 | elapsed=4086.1s\n"}
+,{"stream_name":"stdout","time":4140.697612049,"data":"Step 7050/10000 | loss=1.0317 | lr=7.54e-05 | elapsed=4115.1s\n"}
+,{"stream_name":"stdout","time":4169.723369799,"data":"Step 7100/10000 | loss=1.0765 | lr=7.31e-05 | elapsed=4144.1s\n"}
+,{"stream_name":"stdout","time":4198.769935281,"data":"Step 7150/10000 | loss=1.1141 | lr=7.08e-05 | elapsed=4173.1s\n"}
+,{"stream_name":"stdout","time":4227.377980015,"data":"Step 7200/10000 | loss=1.0275 | lr=6.85e-05 | elapsed=4201.7s\n"}
+,{"stream_name":"stdout","time":4256.460496559,"data":"Step 7250/10000 | loss=1.0061 | lr=6.62e-05 | elapsed=4230.8s\n"}
+,{"stream_name":"stdout","time":4285.190391627,"data":"Step 7300/10000 | loss=1.0884 | lr=6.40e-05 | elapsed=4259.6s\n"}
+,{"stream_name":"stdout","time":4314.240151353,"data":"Step 7350/10000 | loss=1.0314 | lr=6.18e-05 | elapsed=4288.6s\n"}
+,{"stream_name":"stdout","time":4343.10810491,"data":"Step 7400/10000 | loss=1.0168 | lr=5.96e-05 | elapsed=4317.5s\n"}
+,{"stream_name":"stdout","time":4371.650485122,"data":"Step 7450/10000 | loss=1.1123 | lr=5.75e-05 | elapsed=4346.0s\n"}
+,{"stream_name":"stdout","time":4400.75588284,"data":"Step 7500/10000 | loss=1.0364 | lr=5.54e-05 | elapsed=4375.1s\n"}
+,{"stream_name":"stdout","time":4429.429243177,"data":"Step 7550/10000 | loss=0.9647 | lr=5.33e-05 | elapsed=4403.8s\n"}
+,{"stream_name":"stdout","time":4457.828971775,"data":"Step 7600/10000 | loss=0.9579 | lr=5.13e-05 | elapsed=4432.2s\n"}
+,{"stream_name":"stdout","time":4486.916396085,"data":"Step 7650/10000 | loss=1.0196 | lr=4.92e-05 | elapsed=4461.3s\n"}
+,{"stream_name":"stdout","time":4515.671297595,"data":"Step 7700/10000 | loss=0.9783 | lr=4.73e-05 | elapsed=4490.0s\n"}
+,{"stream_name":"stdout","time":4539.947795749,"data":"  [VAL @ step 7720, 4502s] (12.5s) n=350 Acc@1=0.29143 Acc@2=0.34857\n"}
+,{"stream_name":"stdout","time":4540.679057613,"data":"  -\u003e Saved BEST checkpoint /kaggle/working/model_enc_cmlm_v1_f0.pt (0.34857)\n"}
+,{"stream_name":"stdout","time":4558.308012976,"data":"Step 7750/10000 | loss=1.0110 | lr=4.53e-05 | elapsed=4532.7s\n"}
+,{"stream_name":"stdout","time":4586.844652925,"data":"Step 7800/10000 | loss=1.0458 | lr=4.34e-05 | elapsed=4561.2s\n"}
+,{"stream_name":"stdout","time":4615.971652699,"data":"Step 7850/10000 | loss=0.9793 | lr=4.16e-05 | elapsed=4590.3s\n"}
+,{"stream_name":"stdout","time":4644.974764853,"data":"Step 7900/10000 | loss=1.0283 | lr=3.97e-05 | elapsed=4619.3s\n"}
+,{"stream_name":"stdout","time":4673.612259715,"data":"Step 7950/10000 | loss=0.9829 | lr=3.79e-05 | elapsed=4648.0s\n"}
+,{"stream_name":"stdout","time":4701.795922432,"data":"Step 8000/10000 | loss=0.9872 | lr=3.62e-05 | elapsed=4676.2s\n"}
+,{"stream_name":"stdout","time":4730.672918628,"data":"Step 8050/10000 | loss=0.9822 | lr=3.44e-05 | elapsed=4705.0s\n"}
+,{"stream_name":"stdout","time":4759.63093325,"data":"Step 8100/10000 | loss=1.0019 | lr=3.28e-05 | elapsed=4734.0s\n"}
+,{"stream_name":"stdout","time":4788.464862564,"data":"Step 8150/10000 | loss=0.9928 | lr=3.11e-05 | elapsed=4762.8s\n"}
+,{"stream_name":"stdout","time":4817.540097522,"data":"Step 8200/10000 | loss=1.0953 | lr=2.95e-05 | elapsed=4791.9s\n"}
+,{"stream_name":"stdout","time":4846.254447371,"data":"Step 8250/10000 | loss=0.9739 | lr=2.80e-05 | elapsed=4820.6s\n"}
+,{"stream_name":"stdout","time":4875.289152532,"data":"Step 8300/10000 | loss=1.0111 | lr=2.80e-05 | elapsed=4849.7s\n"}
+,{"stream_name":"stdout","time":4904.559898368,"data":"Step 8350/10000 | loss=1.0005 | lr=2.80e-05 | elapsed=4878.9s\n"}
+,{"stream_name":"stdout","time":4932.761632417,"data":"Step 8400/10000 | loss=1.0078 | lr=2.80e-05 | elapsed=4907.1s\n"}
+,{"stream_name":"stdout","time":4961.859709574,"data":"Step 8450/10000 | loss=1.0318 | lr=2.80e-05 | elapsed=4936.2s\n"}
+,{"stream_name":"stdout","time":4990.936901387,"data":"Step 8500/10000 | loss=0.9474 | lr=2.80e-05 | elapsed=4965.3s\n"}
+,{"stream_name":"stdout","time":5019.0935557,"data":"Step 8550/10000 | loss=1.0243 | lr=2.80e-05 | elapsed=4993.5s\n"}
+,{"stream_name":"stdout","time":5047.863557798,"data":"Step 8600/10000 | loss=1.0799 | lr=2.80e-05 | elapsed=5022.2s\n"}
+,{"stream_name":"stdout","time":5076.570353405,"data":"Step 8650/10000 | loss=1.0039 | lr=2.80e-05 | elapsed=5050.9s\n"}
+,{"stream_name":"stdout","time":5105.167941693,"data":"Step 8700/10000 | loss=1.0212 | lr=2.80e-05 | elapsed=5079.5s\n"}
+,{"stream_name":"stdout","time":5134.225265865,"data":"Step 8750/10000 | loss=0.9592 | lr=2.80e-05 | elapsed=5108.6s\n"}
+,{"stream_name":"stdout","time":5163.373770882,"data":"Step 8800/10000 | loss=0.9767 | lr=2.80e-05 | elapsed=5137.7s\n"}
+,{"stream_name":"stdout","time":5192.094287202,"data":"Step 8850/10000 | loss=0.9647 | lr=2.80e-05 | elapsed=5166.5s\n"}
+,{"stream_name":"stdout","time":5221.472374681,"data":"Step 8900/10000 | loss=1.0512 | lr=2.80e-05 | elapsed=5195.8s\n"}
+,{"stream_name":"stdout","time":5250.103676232,"data":"Step 8950/10000 | loss=0.9726 | lr=2.80e-05 | elapsed=5224.5s\n"}
+,{"stream_name":"stdout","time":5279.156702332,"data":"Step 9000/10000 | loss=1.0003 | lr=2.80e-05 | elapsed=5253.5s\n"}
+,{"stream_name":"stdout","time":5308.248092485,"data":"Step 9050/10000 | loss=1.0302 | lr=2.80e-05 | elapsed=5282.6s\n"}
+,{"stream_name":"stdout","time":5336.948535695,"data":"Step 9100/10000 | loss=0.9977 | lr=2.80e-05 | elapsed=5311.3s\n"}
+,{"stream_name":"stdout","time":5365.538675532,"data":"Step 9150/10000 | loss=0.9789 | lr=2.80e-05 | elapsed=5339.9s\n"}
+,{"stream_name":"stdout","time":5394.787730952,"data":"Step 9200/10000 | loss=0.9851 | lr=2.80e-05 | elapsed=5369.2s\n"}
+,{"stream_name":"stdout","time":5424.055682959,"data":"Step 9250/10000 | loss=0.9814 | lr=2.80e-05 | elapsed=5398.4s\n"}
+,{"stream_name":"stdout","time":5440.387137179,"data":"  [VAL @ step 9257, 5402s] (12.5s) n=350 Acc@1=0.26571 Acc@2=0.35429\n"}
+,{"stream_name":"stdout","time":5441.1347984,"data":"  -\u003e Saved BEST checkpoint /kaggle/working/model_enc_cmlm_v1_f0.pt (0.35429)\n"}
+,{"stream_name":"stdout","time":5466.240302575,"data":"Step 9300/10000 | loss=0.9338 | lr=2.80e-05 | elapsed=5440.6s\n"}
+,{"stream_name":"stdout","time":5494.605290671,"data":"Step 9350/10000 | loss=0.9962 | lr=2.80e-05 | elapsed=5469.0s\n"}
+,{"stream_name":"stdout","time":5523.278247327,"data":"Step 9400/10000 | loss=0.9857 | lr=2.80e-05 | elapsed=5497.6s\n"}
+,{"stream_name":"stdout","time":5551.929356768,"data":"Step 9450/10000 | loss=0.9958 | lr=2.80e-05 | elapsed=5526.3s\n"}
+,{"stream_name":"stdout","time":5580.981363194,"data":"Step 9500/10000 | loss=0.9722 | lr=2.80e-05 | elapsed=5555.3s\n"}
+,{"stream_name":"stdout","time":5609.476714018,"data":"Step 9550/10000 | loss=0.9774 | lr=2.80e-05 | elapsed=5583.8s\n"}
+,{"stream_name":"stdout","time":5638.063353916,"data":"Step 9600/10000 | loss=0.9887 | lr=2.80e-05 | elapsed=5612.4s\n"}
+,{"stream_name":"stdout","time":5666.908940867,"data":"Step 9650/10000 | loss=1.0029 | lr=2.80e-05 | elapsed=5641.3s\n"}
+,{"stream_name":"stdout","time":5695.749722683,"data":"Step 9700/10000 | loss=0.9819 | lr=2.80e-05 | elapsed=5670.1s\n"}
+,{"stream_name":"stdout","time":5725.272193982,"data":"Step 9750/10000 | loss=0.9850 | lr=2.80e-05 | elapsed=5699.6s\n"}
+,{"stream_name":"stdout","time":5754.007318175,"data":"Step 9800/10000 | loss=1.0216 | lr=2.80e-05 | elapsed=5728.4s\n"}
+,{"stream_name":"stdout","time":5782.19342828,"data":"Step 9850/10000 | loss=1.0461 | lr=2.80e-05 | elapsed=5756.6s\n"}
+,{"stream_name":"stdout","time":5810.854656774,"data":"Step 9900/10000 | loss=1.0440 | lr=2.80e-05 | elapsed=5785.2s\n"}
+,{"stream_name":"stdout","time":5839.395874173,"data":"Step 9950/10000 | loss=1.0074 | lr=2.80e-05 | elapsed=5813.8s\n"}
+,{"stream_name":"stdout","time":5868.158224037,"data":"Step 10000/10000 | loss=0.9625 | lr=2.80e-05 | elapsed=5842.5s\n"}
+,{"stream_name":"stdout","time":5880.615998809,"data":"  [VAL @ step 10000, 5843s] (12.4s) n=350 Acc@1=0.28286 Acc@2=0.35714\n"}
+,{"stream_name":"stdout","time":5881.409567651,"data":"  -\u003e Saved BEST checkpoint /kaggle/working/model_enc_cmlm_v1_f0.pt (0.35714)\n"}
+,{"stream_name":"stdout","time":5881.411596426,"data":"Stopping at step 10000 (elapsed=5855.8s)\n"}
+,{"stream_name":"stdout","time":6746.692326808,"data":"Saved test submission /kaggle/working/sub_enc_cmlm_v1_f0.csv: shape=(4700, 3)\n"}
+,{"stream_name":"stdout","time":8831.041487808,"data":"[FULL FOLD 0 n=30600] Acc@1=0.24611 Acc@2=0.31343\n"}
+,{"stream_name":"stdout","time":8831.04161274,"data":"Done cleanly.\n"}
+,{"stream_name":"stderr","time":8835.181936127,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8835.181990442,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8835.404375599,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8835.404409646,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8836.258047091,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8837.175190055,"data":"[NbConvertApp] Writing 281782 bytes to __results__.html\n"}
+]

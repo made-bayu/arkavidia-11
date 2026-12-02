@@ -15,6 +15,8 @@ f3 f4/
 encoder models/
 output_eval f4/
 out_cmlm_f*/
+latest_enc_cmlm_v1_f2/
+out_f2/
 
 # Python / Jupyter caches & credentials
 __pycache__/

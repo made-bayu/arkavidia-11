@@ -21,3 +21,7 @@
 | sub_enc_wt_v2 | `submissions/sub_enc_only_5fold_wt_v2.csv` | `enc_only_v1` | `0.23161` (5-Fold `f0..f4`, `n=153,000`, `[0.80,0.88,1.25,1.35,1.00]`) | **`0.31843`** (`ref 59251883`) | 2026-12-02 | submitted_compliant_pure_encoder_v2 |
 | sub_17 | `submissions/sub_17_r14_20261202_compliant_enc_reranker_5fold.csv` *(uploaded as `wind_legal.csv`)* | `r14_20261202_compliant_enc_reranker_5fold` | **`0.26592 ± 0.0209`** (5-Fold `n=153,000`, `f3=0.29304`) | **`0.33971`** (`ref 59251737`) | 2026-12-02 | submitted_compliant_private_candidate |
 | sub_cmlm_f3 | `submissions/sub_enc_cmlm_v1_f3.csv` | `enc_cmlm_v1_f3` | **`0.32350`** (Fold 3 solo, `n=30,600`, `Beam16=0.51242`) | pending | 2026-12-02 | verified_component_waiting_f0_f2 |
+| sub_cmlm_f0 | `submissions/sub_enc_cmlm_v1_f0.csv` | `enc_cmlm_v1_f0` | **`0.31343`** (Fold 0 solo, `n=30,600`, `Beam16=0.50029`) | pending | 2026-12-03 | verified_component |
+| sub_cmlm_f2 | `submissions/sub_enc_cmlm_v1_f2.csv` | `enc_cmlm_v1_f2` | **`0.32814`** (Fold 2 solo, `n=30,600`, `Beam16=0.53222`) | pending | 2026-12-03 | verified_component |
+| sub_cmlm_wt | `submissions/sub_enc_cmlm_v1_3fold_wt.csv` | `enc_cmlm_v1` | **`0.32169 ± 0.00614`** (3-Fold `f0,f2,f3`, `n=91,800`, `[0.96,1.03,1.01]`) | pending | 2026-12-03 | verified_ready_compliant_pure_cmlm |
+| sub_18 | `submissions/sub_18_r15_20261203_cmlm_reranker_3fold.csv` | `r15_20261203_cmlm_reranker_3fold` | **`0.34058 ± 0.00585`** (3-Fold `n=91,800`, `f2=0.34699`) | pending | 2026-12-03 | verified_ready_compliant_best_cv |

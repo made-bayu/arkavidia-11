@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/oof_enc_cmlm_v1_f2_beams.json",
+  "run_id": "enc_cmlm_v1_f2",
+  "shape": "30600x16",
+  "dtype": "json",
+  "rows": 30600,
+  "fold": 2,
+  "seed": 44,
+  "producer": "kaggle_bundles/cmlm_enc_5fold/k_f2/run_cmlm_f2.py (antdb123/ark3-cmlm-f2)",
+  "sha256": "bc1355edb2acf55b5bd8d98a5e8522cea30189fe82bcc71c8ebe30fd90fd593a",
+  "size_bytes": 16648372,
+  "status": "active",
+  "note": "Fold-2 CMLM OOF top-16 beam probs"
+}

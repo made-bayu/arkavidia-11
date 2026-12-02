@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/test_enc_cmlm_v1_f0_beams.json",
+  "run_id": "enc_cmlm_v1_f0",
+  "shape": "4700x16",
+  "dtype": "json",
+  "rows": 4700,
+  "fold": 0,
+  "seed": 42,
+  "producer": "kaggle_bundles/cmlm_enc_5fold/k_f0/run_cmlm_f0.py (antdb123/ark3-cmlm-f0)",
+  "sha256": "46a59c28f4fd8e19efe8496a3040559837bdc6c78d4ca057d6c9ec40e87ab27b",
+  "size_bytes": 2526651,
+  "status": "active",
+  "note": "Fold-0 CMLM TTA-5 top-16 test beam probs"
+}

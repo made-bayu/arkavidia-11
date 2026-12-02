@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/test_r15_20261203_cmlm_reranker_3fold.npy",
+  "run_id": "r15_20261203_cmlm_reranker_3fold",
+  "shape": [
+    4700,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 4700,
+  "fold": "folds_023",
+  "seed": 42,
+  "producer": "scripts/train_compliant_reranker.py",
+  "sha256": "b1838ce3ad8db9a7f26b4c0585b881be592b559725a0fac3603e17b1a6bbe05a",
+  "size_bytes": 2406528,
+  "status": "active",
+  "note": "Compliant #18 reranker test predictions."
+}
