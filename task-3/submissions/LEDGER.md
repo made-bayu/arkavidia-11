@@ -25,4 +25,6 @@
 | sub_cmlm_f2 | `submissions/sub_enc_cmlm_v1_f2.csv` | `enc_cmlm_v1_f2` | **`0.32814`** (Fold 2 solo, `n=30,600`, `Beam16=0.53222`) | pending | 2026-12-03 | verified_component |
 | sub_cmlm_wt | `submissions/sub_enc_cmlm_v1_3fold_wt.csv` | `enc_cmlm_v1` | **`0.32169 ± 0.00614`** (3-Fold `f0,f2,f3`, `n=91,800`, `[0.96,1.03,1.01]`) | pending | 2026-12-03 | verified_ready_compliant_pure_cmlm |
 | sub_18 | `submissions/sub_18_r15_20261203_cmlm_reranker_3fold.csv` | `r15_20261203_cmlm_reranker_3fold` | **`0.34058 ± 0.00585`** (3-Fold `n=91,800`, `f2=0.34699`) | **`0.39007`** | 2026-12-03 | submitted_compliant_private_candidate |
-| sub_19 | `submissions/sub_19_r16_20261203_dual_enc_reranker.csv` | `r16_20261203_dual_enc_reranker` | **`0.34565 ± 0.00607`** (3-Fold `n=91,800`, `f2=0.35193`) | pending | 2026-12-03 | verified_ready_compliant_best_cv |
+| sub_19 | `submissions/sub_19_r16_20261203_dual_enc_reranker.csv` | `r16_20261203_dual_enc_reranker` | **`0.34565 ± 0.00607`** (3-Fold `n=91,800`, `f2=0.35193`) | **`0.39929`** | 2026-12-03 | selected_final_compliant_submission (`ref 59306646`) |
+| sub_20 | `submissions/sub_20_r16_4fold_cmlm_test.csv` | `r16_4fold_cmlm_test` | `0.34565` (r16 OOF; `f0,f2,f3,f4` CMLM + 5f enc1) | — | 2026-12-03 | verified_ready_4fold_test |
+| sub_21 | `submissions/sub_21_r16_5fold_cmlm_test.csv` | `r16_5fold_cmlm_test` | `0.34565` (r16 OOF; `f0..f4` CMLM incl `f1@6.1k` + 5f enc1) | **`0.39361`** | 2026-12-03 | submitted_compliant_backup (`ref 59311191`) |
