@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/model_r16_20261203_dual_enc_reranker.joblib",
+  "run_id": "r16_20261203_dual_enc_reranker",
+  "shape": null,
+  "dtype": "joblib",
+  "rows": 1643313,
+  "fold": "folds_023",
+  "seed": 42,
+  "producer": "scripts/train_compliant_reranker_v2.py",
+  "sha256": "82ce9494e7e434139b7522ab356601759aa4c0b3dee5062de8e555a27c500509",
+  "size_bytes": 12216190,
+  "status": "active",
+  "note": "FAQ #18-compliant dual-encoder 4-family r16 stack."
+}

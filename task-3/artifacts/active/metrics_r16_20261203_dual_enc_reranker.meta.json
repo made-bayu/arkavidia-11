@@ -1,0 +1,14 @@
+{
+  "path": "artifacts/active/metrics_r16_20261203_dual_enc_reranker.json",
+  "run_id": "r16_20261203_dual_enc_reranker",
+  "shape": null,
+  "dtype": "json",
+  "rows": 91800,
+  "fold": "folds_023",
+  "seed": 42,
+  "producer": "scripts/train_compliant_reranker_v2.py",
+  "sha256": "86f9d88458b9e2e5c439a94acd528f9dd845482c77e1de5107d38e7e275c0f74",
+  "size_bytes": 1955,
+  "status": "active",
+  "note": "Compliant #18 dual-encoder r16 metrics."
+}

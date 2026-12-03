@@ -1,0 +1,30 @@
+CMLM solo OOF over folds [0, 2, 3] (n=91800): Acc@1=0.25191 | Acc@2=0.32169
+c:\Coding\VS code\data science\Arkavidia task 3\scripts\train_compliant_reranker_v2.py:390: Pandas4Warning: The copy keyword is deprecated and will be removed in a future version. Copy-on-Write is active in pandas since 3.0 which utilizes a lazy copy mechanism that defers copies until necessary. Use .copy() to make an eager copy if necessary.
+  df = df.astype({col: np.float32 for col in feat_names}, copy=False)
+Built OOF cand_df shape=(1643313, 119) with 115 #18 features in 1275.4s
+c:\Coding\VS code\data science\Arkavidia task 3\scripts\train_compliant_reranker_v2.py:451: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand_df["nest_fold"] = cand_df["tid"].map(tid_to_nest)
+  nest_fold 0 done in 679.6s
+  nest_fold 1 done in 710.0s
+  nest_fold 2 done in 694.1s
+  nest_fold 3 done in 698.4s
+  nest_fold 4 done in 690.8s
+  [lgb_bin    ] all=0.34539 (Acc@1=0.27221)
+  [lgb_rnk    ] all=0.34272 (Acc@1=0.26995)
+  [xgb_bin    ] all=0.34477 (Acc@1=0.27183)
+  [cat_bin    ] all=0.34275 (Acc@1=0.27036)
+  [lgb_50     ] all=0.34565 (Acc@1=0.27261)
+  [eq_4way    ] all=0.34551 (Acc@1=0.27239)
+  [bin3_rnk   ] all=0.34536 (Acc@1=0.27219)
+  [heavy_tree ] all=0.34526 (Acc@1=0.27224)
+Fitting full-fold final models...
+Top 15 Binary importances: [('sup_anylen_align_best', 1410), ('sup_anylen_align_best_rel_diff', 1175), ('sup_char_logp_best_rel_diff', 1045), ('lev_sim_sorted_in', 1034), ('cmlm_raw_p', 1029), ('cand_out_bg_logp_rel_diff', 1024), ('cand_out_ch_logp', 1008), ('cand_out_ch_logp_rel_diff', 949), ('sup_suff_logp', 945), ('cand_out_bg_logp', 931), ('sup_pref_logp', 916), ('lev_mbr_dual_sim_rel_diff', 811), ('cmlm_entropy', 782), ('sup_char_logp_best', 761), ('sup_pref1_keep', 698)]
+Dual-encoder r16 (lgb_50) ALL-OOF CV: Acc@1=0.27261 | Acc@2=0.34565
+  div_alpha=0.04: Acc@2=0.34565 (delta=+0.00000)
+  div_alpha=0.08: Acc@2=0.34563 (delta=-0.00002)
+  [Fold 0] cmlm_solo=0.31343 -> r16=0.33745 (delta=+0.02402)
+  [Fold 2] cmlm_solo=0.32814 -> r16=0.35193 (delta=+0.02379)
+  [Fold 3] cmlm_solo=0.32350 -> r16=0.34758 (delta=+0.02408)
+c:\Coding\VS code\data science\Arkavidia task 3\scripts\train_compliant_reranker_v2.py:390: Pandas4Warning: The copy keyword is deprecated and will be removed in a future version. Copy-on-Write is active in pandas since 3.0 which utilizes a lazy copy mechanism that defers copies until necessary. Use .copy() to make an eager copy if necessary.
+  df = df.astype({col: np.float32 for col in feat_names}, copy=False)
+Saved C:\Coding\VS code\data science\Arkavidia task 3\submissions\sub_19_r16_20261203_dual_enc_reranker.csv in 6049.6s.

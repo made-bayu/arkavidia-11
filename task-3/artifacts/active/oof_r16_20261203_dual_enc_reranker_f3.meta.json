@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/oof_r16_20261203_dual_enc_reranker_f3.npy",
+  "run_id": "r16_20261203_dual_enc_reranker",
+  "shape": [
+    30600,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 30600,
+  "fold": 3,
+  "seed": 42,
+  "producer": "scripts/train_compliant_reranker_v2.py",
+  "sha256": "8a62f84ace2459dac047b5a20ffd4f04334e8b21c20907a4081ebeea7ccc860f",
+  "size_bytes": 15667328,
+  "status": "active",
+  "note": "Compliant #18 dual-encoder r16 Fold-3 OOF."
+}

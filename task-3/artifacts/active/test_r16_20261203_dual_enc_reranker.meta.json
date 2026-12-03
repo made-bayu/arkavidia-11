@@ -1,0 +1,17 @@
+{
+  "path": "artifacts/active/test_r16_20261203_dual_enc_reranker.npy",
+  "run_id": "r16_20261203_dual_enc_reranker",
+  "shape": [
+    4700,
+    2
+  ],
+  "dtype": "<U64",
+  "rows": 4700,
+  "fold": "folds_023",
+  "seed": 42,
+  "producer": "scripts/train_compliant_reranker_v2.py",
+  "sha256": "1b8989f49fddfe0864395d4f9f2a8592be5aa9199494e181c8b13f474ce507f0",
+  "size_bytes": 2406528,
+  "status": "active",
+  "note": "Compliant #18 dual-encoder r16 test predictions."
+}
